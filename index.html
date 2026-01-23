@@ -533,25 +533,49 @@
                     img.loading = 'lazy';
                     img.classList.add('lqip');
 
-                    // Inline SVG placeholder to show immediately (fast first paint). We'll load the full
-                    // image in the background and swap it in when ready to avoid blocking rendering.
-                    const svgPlaceholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
-                          <rect width="1200" height="800" fill="#e9e9e9" />
-                        </svg>`);
+                    // Ensure the placeholder is visible and reserves layout space
+                    img.style.display = 'block';
+                    img.style.width = '100%';
+                    img.style.minHeight = '160px';
+                    img.style.backgroundColor = '#ededed';
+                    img.decoding = 'async';
+
+                    // Inline SVG placeholder (compact, single-line) to show immediately
+                    // while we attempt to load a generated LQIP thumbnail.
+                    const svgPlaceholder = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="100%" height="100%" fill="#ededed"/></svg>');
                     img.src = svgPlaceholder;
 
-                    // Background-load the full image and swap in when it's ready
+                    // Derive LQIP path: assets/photos/lqip/<basename>-lqip.jpg
+                    const lqipPath = imageBasePath + 'lqip/' + mainImg.replace(/\.[^/.]+$/, '') + '-lqip.jpg';
+
+                    // Try to load the LQIP thumbnail first. If it exists, show it (still blurred).
+                    const lq = new Image();
+                    lq.decoding = 'async';
+                    lq.onload = () => {
+                        img.src = lqipPath;
+                        // keep the .lqip blur until the full-resolution image finishes
+                    };
+                    lq.onerror = () => {
+                        // no LQIP found — keep the SVG placeholder
+                    };
+                    lq.src = lqipPath;
+
+                    // Background-load the full image and swap in when it's ready. Clear the
+                    // temporary minHeight so the real image can size naturally once loaded.
                     const pre = new Image();
+                    pre.decoding = 'async';
                     pre.src = fullPath;
                     pre.onload = () => {
                         img.src = fullPath;
                         img.classList.add('loaded');
+                        // remove temporary sizing hint so image can use its intrinsic height
+                        img.style.minHeight = '';
                     };
                     pre.onerror = () => {
-                        // If the full image fails to load, show a visible fallback
+                        // If the full image fails to load, show a visible fallback and remove the hint
                         img.src = 'https://placehold.co/600x400/FFCCCC/AA3333?text=MISSING+IMAGE';
                         img.classList.add('loaded');
+                        img.style.minHeight = '';
                     };
 
                     // Prefetch on pointerenter as a secondary warm cache mechanism (keeps behavior snappy)
