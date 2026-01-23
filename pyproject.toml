@@ -1,0 +1,16 @@
+[tool.black]
+line-length = 88
+target-version = ['py39']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 88
+exclude = ['.git', '__pycache__', 'assets', 'node_modules']
+select = ['E', 'F', 'W', 'I', 'D', 'B', 'C', 'T']
+
+[tool.isort]
+profile = 'black'
+
+[tool.metadata]
+name = 'textured.github.io'
+description = 'Portfolio site utilities and scripts (LQIP generator)'

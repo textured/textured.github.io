@@ -17,12 +17,16 @@ use as LQIP placeholders.
 """
 from PIL import Image, ImageFilter
 from pathlib import Path
+import logging
+
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 SRC_DIR = Path(__file__).parent / 'assets' / 'photos'
 OUT_DIR = SRC_DIR / 'lqip'
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-ALLOWED_EXT = {'.jpg', '.jpeg', '.png', '.JPG', '.JPEG', '.PNG'}
+# Normalize extensions to lower-case and compare using suffix.lower()
+ALLOWED_EXT = {'.jpg', '.jpeg', '.png'}
 
 def make_lqip(path: Path, out_path: Path, width: int = 64, quality: int = 40):
     try:
@@ -42,16 +46,24 @@ def make_lqip(path: Path, out_path: Path, width: int = 64, quality: int = 40):
             # apply small blur to smooth artifacts at tiny sizes
             blurred = resized.filter(ImageFilter.GaussianBlur(radius=1.5))
 
+            # ensure output directory exists (defensive)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+
             # save as JPEG
             blurred.save(out_path, format='JPEG', quality=quality, optimize=True)
-            print(f'Wrote {out_path.relative_to(Path.cwd())}')
-    except Exception as e:
-        print(f'ERROR processing {path}: {e}')
+            # log the written file path (use str() to avoid relative_to() errors)
+            logging.info('Wrote %s', str(out_path))
+    except Exception:
+        logging.exception('ERROR processing %s', path)
 
 def main():
-    files = [p for p in SRC_DIR.iterdir() if p.suffix in ALLOWED_EXT and p.is_file()]
+    if not SRC_DIR.exists():
+        logging.error('Source directory does not exist: %s', SRC_DIR)
+        return
+
+    files = [p for p in SRC_DIR.iterdir() if p.suffix.lower() in ALLOWED_EXT and p.is_file()]
     if not files:
-        print('No image files found in', SRC_DIR)
+        logging.info('No image files found in %s', SRC_DIR)
         return
 
     for f in files:
