@@ -146,23 +146,60 @@
 
         /* Modal Styles */
         #image-modal {
-            display: none;
-            /* Hidden by default */
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.95);
+            /* Darker background */
+            display: flex;
+            /* Always flex, toggle visibility */
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            /* border: 4px solid red; */
-            /* Remove debug border */
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
         }
 
-        #image-modal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 0.375rem;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        #image-modal.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        #image-modal-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        #image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            /* Take available space */
+            min-height: 0;
+            /* Allow shrinking */
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        #image-modal img.main-image {
+            max-width: 100%;
+            max-height: 100%;
+            /* Fit within container */
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease;
         }
 
         #close-modal {
@@ -170,13 +207,122 @@
             top: 1.5rem;
             right: 1.5rem;
             cursor: pointer;
-            font-size: 2rem;
-            color: white;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
             transition: color 0.3s ease;
+            z-index: 10005;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         #close-modal:hover {
-            color: #ffcccc;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            cursor: pointer;
+            z-index: 10001;
+            padding: 1rem;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-nav-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #modal-prev {
+            left: 1rem;
+        }
+
+        #modal-next {
+            right: 1rem;
+        }
+
+        #modal-info-bar {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10002;
+            padding-top: 1rem;
+            /* Space between image and caption */
+            flex-shrink: 0;
+            /* Don't shrink */
+        }
+
+        #modal-preview-bar {
+            display: flex;
+            gap: 0.75rem;
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            pointer-events: auto;
+            min-height: 66px;
+            /* reserve space */
+        }
+
+        .modal-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 0.375rem;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .modal-thumb.active {
+            opacity: 1;
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .modal-thumb:hover {
+            opacity: 0.8;
+        }
+
+        #modal-caption-container {
+            text-align: center;
+            color: #e5e5e5;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            pointer-events: auto;
+        }
+
+        #modal-counter {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.25rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        #modal-caption {
+            font-size: 1.125rem;
+            font-weight: 400;
         }
 
         .hidden {
@@ -278,10 +424,47 @@
 <body class="min-h-screen">
 
     <!-- Fullscreen Modal for Image Preview -->
-    <div id="image-modal"
-        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center;">
-        <img id="modal-img" src="" alt="Enlarged"
-            style="max-width:90vw; max-height:90vh; border-radius:8px; box-shadow:0 4px 32px rgba(0,0,0,0.5);">
+    <div id="image-modal">
+        <div id="image-modal-content">
+            <div id="close-modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+
+            <!-- Image Container with Arrows -->
+            <div id="image-container">
+                <button id="modal-prev" class="modal-nav-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <img id="modal-img" class="main-image" src="" alt="Enlarged">
+
+                <button id="modal-next" class="modal-nav-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Bottom Info Bar -->
+            <div id="modal-info-bar">
+                <!-- Caption & Counter -->
+                <div id="modal-caption-container">
+                    <div id="modal-counter"></div>
+                    <div id="modal-caption"></div>
+                </div>
+
+                <!-- Thread/Group Preview Thumbs -->
+                <div id="modal-preview-bar"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Minimal Header Navigation -->
@@ -533,96 +716,96 @@
             const galleryContainer = document.getElementById('photo-gallery');
             const imageModal = document.getElementById('image-modal');
             const modalImg = document.getElementById('modal-img');
-            // Carousel controls
+            const modalPrevBtn = document.getElementById('modal-prev');
+            const modalNextBtn = document.getElementById('modal-next');
+            const modalPreviewBar = document.getElementById('modal-preview-bar');
+            const modalCounter = document.getElementById('modal-counter');
+            const modalCaption = document.getElementById('modal-caption');
+            const closeModalBtn = document.getElementById('close-modal');
+
             let currentGroup = [];
             let currentIndex = 0;
-            // Add carousel controls to modal
-            if (!document.getElementById('modal-prev')) {
-                const prevBtn = document.createElement('button');
-                prevBtn.id = 'modal-prev';
-                prevBtn.innerHTML = '&#8592;';
-                prevBtn.style.position = 'absolute';
-                prevBtn.style.left = '2vw';
-                prevBtn.style.top = '50%';
-                prevBtn.style.transform = 'translateY(-50%)';
-                prevBtn.style.fontSize = '2rem';
-                prevBtn.style.color = 'white';
-                prevBtn.style.background = 'none';
-                prevBtn.style.border = 'none';
-                prevBtn.style.cursor = 'pointer';
-                prevBtn.style.zIndex = '10001';
-                prevBtn.style.display = 'none';
-                imageModal.appendChild(prevBtn);
-                const nextBtn = document.createElement('button');
-                nextBtn.id = 'modal-next';
-                nextBtn.innerHTML = '&#8594;';
-                nextBtn.style.position = 'absolute';
-                nextBtn.style.right = '2vw';
-                nextBtn.style.top = '50%';
-                nextBtn.style.transform = 'translateY(-50%)';
-                nextBtn.style.fontSize = '2rem';
-                nextBtn.style.color = 'white';
-                nextBtn.style.background = 'none';
-                nextBtn.style.border = 'none';
-                nextBtn.style.cursor = 'pointer';
-                nextBtn.style.zIndex = '10001';
-                nextBtn.style.display = 'none';
-                imageModal.appendChild(nextBtn);
-            }
-            const prevBtn = document.getElementById('modal-prev');
-            const nextBtn = document.getElementById('modal-next');
+            let currentCaption = "";
 
-            function showModalGroup(group, idx) {
+            function openModal(group, idx, caption) {
                 currentGroup = group;
                 currentIndex = idx;
-                modalImg.src = imageBasePath + group[idx];
-                prevBtn.style.display = group.length > 1 ? 'block' : 'none';
-                nextBtn.style.display = group.length > 1 ? 'block' : 'none';
-                // --- Show group preview thumbnails ---
-                let previewBar = document.getElementById('modal-preview-bar');
-                if (!previewBar) {
-                    previewBar = document.createElement('div');
-                    previewBar.id = 'modal-preview-bar';
-                    previewBar.style.position = 'absolute';
-                    previewBar.style.left = '50%';
-                    previewBar.style.bottom = '2vh';
-                    previewBar.style.transform = 'translateX(-50%)';
-                    previewBar.style.display = 'flex';
-                    previewBar.style.gap = '0.5rem';
-                    previewBar.style.zIndex = '10002';
-                    previewBar.style.background = 'rgba(0,0,0,0.5)';
-                    previewBar.style.padding = '0.5rem 1rem';
-                    previewBar.style.borderRadius = '1rem';
-                    imageModal.appendChild(previewBar);
+                currentCaption = caption;
+
+                updateModalContent();
+
+                imageModal.classList.add('open'); // Use CSS class for display/opacity
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+
+            function closeModal() {
+                imageModal.classList.remove('open');
+                setTimeout(() => {
+                    modalImg.src = ''; // Clear source after fade out
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+
+            function updateModalContent() {
+                const imgName = currentGroup[currentIndex];
+                modalImg.src = imageBasePath + imgName;
+
+                // Show/Hide Navigation if multiple images
+                if (currentGroup.length > 1) {
+                    modalPrevBtn.style.display = 'flex';
+                    modalNextBtn.style.display = 'flex';
+                    modalPreviewBar.style.display = 'flex';
+
+                    // Update Counter only if group > 1
+                    modalCounter.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+                } else {
+                    modalPrevBtn.style.display = 'none';
+                    modalNextBtn.style.display = 'none';
+                    modalPreviewBar.style.display = 'none';
+                    modalCounter.textContent = '';
                 }
-                previewBar.innerHTML = '';
-                group.forEach((imgName, i) => {
+
+                // Update Caption
+                modalCaption.textContent = currentCaption || ''; // Or per-image caption if we had that data structure support
+
+                // Populate Thumbnails
+                renderThumbnails();
+            }
+
+            function renderThumbnails() {
+                modalPreviewBar.innerHTML = '';
+                currentGroup.forEach((imgName, i) => {
                     const thumb = document.createElement('img');
                     thumb.src = imageBasePath + imgName;
-                    thumb.style.width = '48px';
-                    thumb.style.height = '48px';
-                    thumb.style.objectFit = 'cover';
-                    thumb.style.borderRadius = '0.5rem';
-                    thumb.style.opacity = i === idx ? '1' : '0.6';
-                    thumb.style.border = i === idx ? '2px solid #fff' : '2px solid transparent';
-                    thumb.style.cursor = 'pointer';
+                    thumb.className = `modal-thumb ${i === currentIndex ? 'active' : ''}`;
                     thumb.onclick = (e) => {
                         e.stopPropagation();
-                        showModalGroup(group, i);
+                        currentIndex = i;
+                        updateModalContent();
                     };
-                    previewBar.appendChild(thumb);
+                    modalPreviewBar.appendChild(thumb);
                 });
-                previewBar.style.display = group.length > 1 ? 'flex' : 'none';
             }
-            prevBtn.onclick = function (e) {
+
+            modalPrevBtn.onclick = (e) => {
                 e.stopPropagation();
                 currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
-                showModalGroup(currentGroup, currentIndex);
+                updateModalContent();
             };
-            nextBtn.onclick = function (e) {
+
+            modalNextBtn.onclick = (e) => {
                 e.stopPropagation();
                 currentIndex = (currentIndex + 1) % currentGroup.length;
-                showModalGroup(currentGroup, currentIndex);
+                updateModalContent();
+            };
+
+            closeModalBtn.onclick = closeModal;
+
+            // Click outside image to close
+            imageModal.onclick = (e) => {
+                if (e.target === imageModal || e.target.id === 'modal-info-bar') {
+                    closeModal();
+                }
             };
 
             if (galleryContainer) {
@@ -709,8 +892,7 @@
                     // Click opens the modal with the full-resolution image
                     itemDiv.addEventListener('click', () => {
                         // ensure the modal shows the high-res variant
-                        showModalGroup(data.images, 0);
-                        imageModal.style.display = 'flex';
+                        openModal(data.images, 0, data.caption);
                     });
 
                     return itemDiv;
@@ -721,32 +903,24 @@
             }
 
             // Modal close logic
-            imageModal.onclick = function () {
-                this.style.display = 'none';
-            };
+
 
             // --- KEYBOARD NAVIGATION LOGIC ---
             document.addEventListener('keydown', (e) => {
-                if (imageModal.style.display === 'flex' && currentGroup.length > 1) {
+                if (imageModal.classList.contains('open') && currentGroup.length > 1) {
                     if (e.key === 'ArrowLeft') {
                         currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
-                        showModalGroup(currentGroup, currentIndex);
+                        updateModalContent();
                         e.preventDefault();
                     } else if (e.key === 'ArrowRight') {
                         currentIndex = (currentIndex + 1) % currentGroup.length;
-                        showModalGroup(currentGroup, currentIndex);
+                        updateModalContent();
                         e.preventDefault();
                     } else if (e.key === 'Escape') {
-                        imageModal.style.display = 'none';
-                        modalImg.src = '';
-                        let previewBar = document.getElementById('modal-preview-bar');
-                        if (previewBar) previewBar.style.display = 'none';
+                        closeModal();
                     }
                 } else if (e.key === 'Escape') {
-                    imageModal.style.display = 'none';
-                    modalImg.src = '';
-                    let previewBar = document.getElementById('modal-preview-bar');
-                    if (previewBar) previewBar.style.display = 'none';
+                    closeModal();
                 }
             });
         });
