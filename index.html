@@ -7,6 +7,19 @@
     <title>Daniel Phan's Portfolio</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
     <!-- Use Inter font -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
@@ -21,6 +34,14 @@
             line-height: 1.6;
             font-weight: 300;
             /* NEW: Set default body text to light (300) */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark body {
+            background-color: #18181b;
+            /* Tailwind zinc-900 */
+            color: #f4f4f5;
+            /* Tailwind zinc-100 */
         }
 
         /* Custom scrollbar for aesthetics (subtle on light background) */
@@ -53,10 +74,15 @@
             overflow: hidden;
             background-color: #f0f0f0;
             border-radius: 0.25rem;
-            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s;
             cursor: pointer;
             width: 100%;
             height: 100%;
+        }
+
+        .dark .gallery-item {
+            background-color: #27272a;
+            /* Tailwind zinc-800 */
         }
 
         /* Grid Span Utilities */
@@ -131,7 +157,11 @@
             /* UPDATED: Added vertical padding for spacing */
             padding: 0.25rem 0.5rem;
             color: #6b7280;
-            transition: color 0.3s ease-in-out;
+            transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+        }
+
+        .dark .nav-link {
+            color: #9ca3af;
         }
 
         .nav-link.active {
@@ -140,8 +170,17 @@
             border-bottom: 1px solid #333333;
         }
 
+        .dark .nav-link.active {
+            color: #f4f4f5;
+            border-bottom: 1px solid #f4f4f5;
+        }
+
         .nav-link:hover {
             color: #000000;
+        }
+
+        .dark .nav-link:hover {
+            color: #ffffff;
         }
 
         /* Styles for Page Switching (Only one section visible at a time) */
@@ -483,20 +522,35 @@
     </div>
 
     <!-- Minimal Header Navigation -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <header
+        class="sticky top-0 z-50 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border-b border-gray-100 dark:border-zinc-800 transition-colors duration-300">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
-            <h1 class="text-xl font-extralight tracking-wide text-gray-900 uppercase">
+            <h1 class="text-xl font-extralight tracking-wide text-gray-900 dark:text-zinc-100 uppercase">
                 <!-- UPDATED: Set site title to Daniel Phan -->
-                <a href="#photography" class="hover:text-gray-700 transition duration-300">
+                <a href="#photography" class="hover:text-gray-700 dark:hover:text-zinc-300 transition duration-300">
                     Daniel Phan
                 </a>
             </h1>
-            <div class="space-x-8 font-light text-sm md:text-base">
+            <div class="flex items-center space-x-6 md:space-x-8 font-light text-sm md:text-base">
                 <!-- UPDATED: font-light (300) for thin nav links -->
                 <a href="#photography" class="nav-link" data-target="photography">Photography</a>
                 <a href="#code-projects" class="nav-link" data-target="code-projects">Dev</a>
                 <a href="#about-me" class="nav-link" data-target="about-me">About</a>
                 <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+
+                <button id="theme-toggle" type="button"
+                    class="text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-zinc-700 rounded-lg text-sm p-2 transition-colors duration-300 ml-4">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.32a1 1 0 011.415 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-1.78 4.68a1 1 0 010 1.415l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zm-4.22-1.32a1 1 0 01-1.415 0l-.707-.707a1 1 0 011.414-1.414l.707.707a1 1 0 010 1.414zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm1.78-4.68a1 1 0 010-1.415l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z"
+                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
             </div>
         </nav>
     </header>
@@ -511,12 +565,14 @@
 
         <!-- Code Projects Section (Hidden by default, shown on click) -->
         <section id="code-projects" class="content-section pt-16 pb-20 mt-8">
-            <h2 class="text-3xl font-light tracking-wider mb-10 text-center text-gray-900 uppercase">
+            <h2
+                class="text-3xl font-light tracking-wider mb-10 text-center text-gray-900 dark:text-zinc-100 uppercase transition-colors">
                 Work Experience
             </h2>
             <div class="max-w-4xl mx-auto space-y-8">
                 <!-- Resume Content Start -->
-                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <div
+                    class="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 mb-8 text-gray-800 dark:text-zinc-200 transition-colors">
                     <h3 class="text-2xl font-bold mb-2">Daniel Phan</h3>
                     <div class="flex flex-wrap gap-2 mb-4">
                         <a href="tel:1-909-331-2459" class="text-blue-600 hover:underline"><i class="fas fa-phone"></i>
@@ -555,19 +611,20 @@
 
         <!-- About Me Section (Hidden by default, shown on click) -->
         <section id="about-me" class="content-section pt-16 pb-20 mt-8">
-            <div class="max-w-4xl mx-auto p-8 rounded-lg bg-white shadow-md">
+            <div class="max-w-4xl mx-auto p-8 rounded-lg bg-white dark:bg-zinc-800 shadow-md transition-colors">
                 <div class="flex flex-col md:flex-row items-center md:items-start space-y-8 md:space-y-0 md:space-x-12">
                     <img src="assets/avatar.jpg" alt="Profile Picture"
-                        class="w-40 h-40 object-cover rounded-full border border-gray-300">
+                        class="w-40 h-40 object-cover rounded-full border border-gray-300 dark:border-zinc-600">
                     <div>
-                        <h3 class="text-2xl font-semibold mb-4 text-gray-800">The intersection of light and logic.</h3>
-                        <p class="text-lg mb-4 text-gray-600">
+                        <h3 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-zinc-100 transition-colors">The
+                            intersection of light and logic.</h3>
+                        <p class="text-lg mb-4 text-gray-600 dark:text-zinc-300 transition-colors">
                             I'm a <strong>digital artist and developer</strong> focused on crafting clean, functional
                             experiences, whether that's through robust web applications or compelling photographic
                             narratives. My work is defined by precision, attention to detail, and a deep understanding
                             of structure—traits I value in both code and composition.
                         </p>
-                        <p class="text-lg text-gray-600">
+                        <p class="text-lg text-gray-600 dark:text-zinc-300 transition-colors">
                             When not optimizing a database query or building a new UI component, I'm usually exploring
                             the outdoors, capturing the quiet moments between events. This portfolio is where these two
                             passions—the technical and the visual—converge.
@@ -592,12 +649,13 @@
                         </script>
                         <!-- End Animated Kaomoji -->
                         <div class="mt-8">
-                            <h4 class="text-xl font-semibold mb-2 text-gray-800">Tools</h4>
-                            <div class="mb-4">
+                            <h4 class="text-xl font-semibold mb-2 text-gray-800 dark:text-zinc-100 transition-colors">
+                                Tools</h4>
+                            <div class="mb-4 text-gray-600 dark:text-zinc-300 transition-colors">
                                 <span class="font-medium">Programming:</span>
                                 <span class="ml-2">Java, Kotlin, Spring Boot, AWS, Netflix Conductor</span>
                             </div>
-                            <div>
+                            <div class="text-gray-600 dark:text-zinc-300 transition-colors">
                                 <span class="font-medium">Gear:</span>
                                 <span class="ml-2">Sony a7IV with (GM 2 24-70mm), Fujifilm X100VI, Laptop, Mechanical
                                     Keyboard</span>
@@ -610,29 +668,36 @@
 
         <!-- Contact Section (Mock) -->
         <section id="contact" class="content-section pt-16 pb-20 mt-8">
-            <div class="max-w-xl mx-auto p-8 rounded-lg bg-white shadow-md text-center space-y-4 text-lg text-gray-600">
+            <div
+                class="max-w-xl mx-auto p-8 rounded-lg bg-white dark:bg-zinc-800 shadow-md text-center space-y-4 text-lg text-gray-600 dark:text-zinc-300 transition-colors">
                 <p>Feel free to connect regarding development collaborations or print inquiries.</p>
-                <p class="font-medium text-gray-800">Email: <a href="mailto:danielphan123@gmail.com"
-                        class="hover:text-gray-900 underline">danielphan123@gmail.com</a></p>
-                <p class="font-medium text-gray-800">LinkedIn: <a href="https://www.linkedin.com/in/danielqphan/"
-                        class="hover:text-gray-900 underline" target="_blank" rel="noopener">/danielqphan</a></p>
+                <p class="font-medium text-gray-800 dark:text-zinc-200 transition-colors">Email: <a
+                        href="mailto:danielphan123@gmail.com"
+                        class="hover:text-gray-900 dark:hover:text-white underline transition-colors">danielphan123@gmail.com</a>
+                </p>
+                <p class="font-medium text-gray-800 dark:text-zinc-200 transition-colors">LinkedIn: <a
+                        href="https://www.linkedin.com/in/danielqphan/"
+                        class="hover:text-gray-900 dark:hover:text-white underline transition-colors" target="_blank"
+                        rel="noopener">/danielqphan</a></p>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="mt-12 py-8 border-t border-gray-100 text-center text-gray-400">
+    <footer
+        class="mt-12 py-8 border-t border-gray-100 dark:border-zinc-800 text-center text-gray-400 dark:text-zinc-500 transition-colors">
         <p class="text-sm">&copy; 2025 Daniel Phan. All Rights Reserved. Minimalist Design.</p>
     </footer>
 
     <!-- Simple Custom Message Overlay -->
     <div id="message-modal"
-        class="fixed inset-0 bg-black bg-opacity-10 hidden items-center justify-center z-[100] transition-opacity duration-300">
-        <div class="bg-white p-6 rounded-md shadow-xl max-w-sm w-full border border-gray-300">
-            <h4 class="text-xl font-bold mb-3 text-gray-800">Information</h4>
-            <p id="modal-text" class="text-gray-600 mb-4"></p>
+        class="fixed inset-0 bg-black bg-opacity-10 dark:bg-opacity-50 hidden items-center justify-center z-[100] transition-opacity duration-300">
+        <div
+            class="bg-white dark:bg-zinc-800 p-6 rounded-md shadow-xl max-w-sm w-full border border-gray-300 dark:border-zinc-700 transition-colors">
+            <h4 class="text-xl font-bold mb-3 text-gray-800 dark:text-white">Information</h4>
+            <p id="modal-text" class="text-gray-600 dark:text-zinc-400 mb-4"></p>
             <button onclick="closeMessage()"
-                class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 rounded-sm transition duration-300 text-sm">
+                class="w-full bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 dark:hover:bg-zinc-600 text-gray-800 dark:text-white font-bold py-2 rounded-sm transition-colors duration-300 text-sm">
                 Close
             </button>
         </div>
@@ -950,6 +1015,44 @@
                     }
                 } else if (e.key === 'Escape') {
                     closeModal();
+                }
+            });
+
+            // --- DARK MODE TOGGLE LOGIC ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+            // Change the icons inside the button based on previous settings
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                themeToggleLightIcon.classList.remove('hidden');
+            } else {
+                themeToggleDarkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', function () {
+                // toggle icons inside button
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
+
+                // if set via local storage previously
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                    // if NOT set via local storage previously
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
                 }
             });
         });
