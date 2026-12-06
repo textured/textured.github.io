@@ -4,7 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Phan's Portfolio</title>
+    <title>Daniel Phan — Light & Logic</title>
+    <meta name="description" content="Photography, engineering, and field notes by Daniel Phan.">
+
+    <!-- Warm editorial fonts: Fraunces (soft serif), Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..700;1,9..144,0..100,0..1,300..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,653 +21,642 @@
             darkMode: 'class',
         }
     </script>
+
+    <!-- Prevent theme flash on load -->
     <script>
-        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
         if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         } else {
             document.documentElement.classList.remove('dark');
         }
     </script>
-    <!-- Use Inter font -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            /* Clean white background */
-            color: #333333;
-            /* Dark text for contrast */
-            scroll-behavior: smooth;
-            line-height: 1.6;
-            font-weight: 300;
-            /* NEW: Set default body text to light (300) */
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .dark body {
-            background-color: #18181b;
-            /* Tailwind zinc-900 */
-            color: #f4f4f5;
-            /* Tailwind zinc-100 */
-        }
-
-        /* Custom scrollbar for aesthetics (subtle on light background) */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cccccc;
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f5f5f5;
-        }
-
-        /* Styles for the Packed, Fixed-Column Masonry Effect */
-        #photo-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            grid-auto-rows: 280px;
-            /* Base row height */
-            grid-auto-flow: dense;
-            /* Crucial for filling gaps */
-            gap: 1rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            background-color: #f0f0f0;
-            border-radius: 0.25rem;
-            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s;
-            cursor: pointer;
-            width: 100%;
-            height: 100%;
-        }
-
-        .dark .gallery-item {
-            background-color: #27272a;
-            /* Tailwind zinc-800 */
-        }
-
-        /* Grid Span Utilities */
-        .col-span-2 {
-            grid-column: span 2;
-        }
-
-        .row-span-2 {
-            grid-row: span 2;
-        }
-
-        .gallery-item:hover {
-            transform: scale(0.99);
-            opacity: 0.9;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            /* Fill container */
-            object-fit: cover;
-            vertical-align: top;
-        }
-
-        /* Low-quality image placeholder (LQIP) - blurred until the thumbnail/full image finishes loading */
-        .lqip {
-            filter: blur(12px) saturate(0.9);
-            transform: scale(1.02);
-            transition: filter 360ms ease-out, transform 360ms ease-out, opacity 360ms ease-out;
-            will-change: filter, transform, opacity;
-        }
-
-        .lqip.loaded {
-            filter: blur(0px) saturate(1);
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        .caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1rem 0.5rem;
-            color: white;
-            opacity: 0;
-            font-size: 0.875rem;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
-            transition: opacity 0.3s ease-in-out;
-        }
-
-        .gallery-item:hover .caption {
-            opacity: 1;
-        }
-
-        .group-indicator {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-            border-radius: 6px;
-            padding: 4px 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            z-index: 10;
-        }
-
-        .nav-link {
-            /* UPDATED: Added vertical padding for spacing */
-            padding: 0.25rem 0.5rem;
-            color: #6b7280;
-            transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
-        }
-
-        .dark .nav-link {
-            color: #9ca3af;
-        }
-
-        .nav-link.active {
-            color: #333333;
-            /* UPDATED: Thinner border for a lighter look */
-            border-bottom: 1px solid #333333;
-        }
-
-        .dark .nav-link.active {
-            color: #f4f4f5;
-            border-bottom: 1px solid #f4f4f5;
-        }
-
-        .nav-link:hover {
-            color: #000000;
-        }
-
-        .dark .nav-link:hover {
-            color: #ffffff;
-        }
-
-        /* Styles for Page Switching (Only one section visible at a time) */
-        .content-section {
-            display: none;
-            /* Hidden by default */
-            min-height: 70vh;
-            /* Ensures a minimum height when viewed */
-            opacity: 0;
-            transition: opacity 0.3s ease-out;
-        }
-
-        .content-section.active {
-            display: block;
-            opacity: 1;
-        }
-
-        /* Modal Styles */
-        #image-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.95);
-            /* Darker background */
-            display: flex;
-            /* Always flex, toggle visibility */
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            flex-direction: column;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
-        }
-
-        #image-modal.open {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        #image-modal-content {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        #image-container {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex: 1;
-            /* Take available space */
-            min-height: 0;
-            /* Allow shrinking */
-            width: 100%;
-            max-width: 1200px;
-        }
-
-        #image-modal img.main-image {
-            max-width: 100%;
-            max-height: 100%;
-            /* Fit within container */
-            object-fit: contain;
-            border-radius: 4px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            transition: transform 0.3s ease;
-        }
-
-        #close-modal {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: rgba(255, 255, 255, 0.7);
-            transition: color 0.3s ease;
-            z-index: 10005;
-            background: rgba(255, 255, 255, 0.1);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #close-modal:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .modal-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.6);
-            background: rgba(255, 255, 255, 0.05);
-            border: none;
-            cursor: pointer;
-            z-index: 10001;
-            padding: 1rem;
-            border-radius: 50%;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .modal-nav-btn:hover {
-            color: white;
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        #modal-prev {
-            left: 1rem;
-        }
-
-        #modal-next {
-            right: 1rem;
-        }
-
-        #modal-info-bar {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            z-index: 10002;
-            padding-top: 1rem;
-            /* Space between image and caption */
-            flex-shrink: 0;
-            /* Don't shrink */
-        }
-
-        #modal-preview-bar {
-            display: flex;
-            gap: 0.75rem;
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            pointer-events: auto;
-            min-height: 66px;
-            /* reserve space */
-        }
-
-        .modal-thumb {
-            width: 50px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 0.375rem;
-            opacity: 0.5;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 2px solid transparent;
-        }
-
-        .modal-thumb.active {
-            opacity: 1;
-            border-color: #ffffff;
-            transform: scale(1.1);
-        }
-
-        .modal-thumb:hover {
-            opacity: 0.8;
-        }
-
-        #modal-caption-container {
-            text-align: center;
-            color: #e5e5e5;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-            pointer-events: auto;
-        }
-
-        #modal-counter {
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.5);
-            margin-bottom: 0.25rem;
-            font-weight: 300;
-            letter-spacing: 0.05em;
-        }
-
-        #modal-caption {
-            font-size: 1.125rem;
-            font-weight: 400;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* --- RESPONSIVE DESIGN IMPROVEMENTS --- */
-        @media (max-width: 640px) {
-            #photo-gallery {
-                columns: 1;
-                /* 1 column for small screens */
-                column-gap: 0.5rem;
-            }
-
-            .gallery-item {
-                margin-bottom: 1rem;
-                border-radius: 0.5rem;
-            }
-
-            .caption {
-                font-size: 1rem;
-                padding: 0.75rem 0.5rem;
-            }
-
-            header nav {
-                flex-direction: column !important;
-                align-items: center !important;
-            }
-
-            header .space-x-8 {
-                display: flex !important;
-                flex-direction: row !important;
-                gap: 2rem !important;
-                align-items: center !important;
-                width: 100% !important;
-                justify-content: center !important;
-                margin: 0 !important;
-                padding-top: 0.5rem !important;
-                padding-bottom: 0.5rem !important;
-            }
-
-            .nav-link {
-                display: inline-block !important;
-                width: auto !important;
-                text-align: center !important;
-                padding: 0.75rem 0.5rem !important;
-                font-size: 1.1rem !important;
-                border-bottom: 1px solid #333333 !important;
-                margin: 0 !important;
-            }
-
-            .nav-link.active {
-                color: #333333 !important;
-                border-bottom: 1px solid #333333 !important;
-                background: none !important;
-                border-radius: 0 !important;
-            }
-
-            main {
-                padding-left: 0.5rem !important;
-                padding-right: 0.5rem !important;
-            }
-
-            h1,
-            h2,
-            h3 {
-                font-size: 1.3rem !important;
-            }
-
-            .content-section {
-                min-height: 60vh;
-                padding-top: 1.5rem !important;
-                padding-bottom: 1.5rem !important;
-            }
-
-            #image-modal img {
-                max-width: 98vw;
-                max-height: 70vh;
-            }
-
-            .flex.md\:flex-row {
-                flex-direction: column !important;
-            }
-
-            .md\:items-start {
-                align-items: center !important;
-            }
-
-            .w-40.h-40 {
-                width: 96px !important;
-                height: 96px !important;
-            }
-        }
-
-        /* --- END RESPONSIVE DESIGN --- */
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="min-h-screen">
+<body>
 
-    <!-- Fullscreen Modal for Image Preview -->
-    <div id="image-modal">
+    <!-- Fullscreen Darkroom Lightbox Modal -->
+    <div id="image-modal" role="dialog" aria-modal="true" aria-label="Photo lightbox">
         <div id="image-modal-content">
-            <div id="close-modal">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <button id="close-modal" type="button" aria-label="Close lightbox">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
-            </div>
+            </button>
 
-            <!-- Image Container with Arrows -->
             <div id="image-container">
-                <button id="modal-prev" class="modal-nav-btn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <button id="modal-prev" class="modal-nav-btn" type="button" aria-label="Previous photo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
                 </button>
 
-                <img id="modal-img" class="main-image" src="" alt="Enlarged">
+                <img id="modal-img" class="main-image" src="" alt="Enlarged photograph">
 
-                <button id="modal-next" class="modal-nav-btn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <button id="modal-next" class="modal-nav-btn" type="button" aria-label="Next photo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </button>
             </div>
 
-            <!-- Bottom Info Bar -->
             <div id="modal-info-bar">
-                <!-- Caption & Counter -->
                 <div id="modal-caption-container">
                     <div id="modal-counter"></div>
                     <div id="modal-caption"></div>
                 </div>
-
-                <!-- Thread/Group Preview Thumbs -->
                 <div id="modal-preview-bar"></div>
+                <div class="font-mono-label text-[10px] uppercase tracking-widest text-[#F2EDE4]/40 hidden sm:block">
+                    ← / → navigate &nbsp;·&nbsp; esc close
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Minimal Header Navigation -->
-    <header
-        class="sticky top-0 z-50 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border-b border-gray-100 dark:border-zinc-800 transition-colors duration-300">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
-            <h1 class="text-xl font-extralight tracking-wide text-gray-900 dark:text-zinc-100 uppercase">
-                <!-- UPDATED: Set site title to Daniel Phan -->
-                <a href="#photography" class="hover:text-gray-700 dark:hover:text-zinc-300 transition duration-300">
-                    Daniel Phan
-                </a>
-            </h1>
-            <div class="flex items-center space-x-6 md:space-x-8 font-light text-sm md:text-base">
-                <!-- UPDATED: font-light (300) for thin nav links -->
-                <a href="#photography" class="nav-link" data-target="photography">Photography</a>
+    <!-- Subtle Toast Feedback -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- Warm Editorial Header -->
+    <header class="site-header">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap gap-4 justify-between items-center">
+            <a href="#photography" class="brand-mark group" id="site-brand-link">
+                <span class="brand-emblem" aria-hidden="true">
+                    <!-- Hand-drawn aperture sunbeam spark -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="ink-stroke" stroke-width="1.8">
+                        <path d="M12 2.5V6.2M12 17.8V21.5M2.5 12H6.2M17.8 12H21.5" />
+                        <path d="M5.3 5.3L7.9 7.9M16.1 16.1L18.7 18.7M18.7 5.3L16.1 7.9M7.9 16.1L5.3 18.7" />
+                        <circle cx="12" cy="12" r="2.6" fill="var(--accent-clay)" stroke="var(--ink-primary)"
+                            stroke-width="1.5" />
+                    </svg>
+                </span>
+                <span class="flex flex-col leading-tight">
+                    <span class="font-serif-editorial text-xl font-medium tracking-tight">Daniel Phan</span>
+                    <span class="font-mono-label text-[10px] uppercase opacity-60">light &amp; logic</span>
+                </span>
+            </a>
+
+            <div class="flex items-center gap-4 sm:gap-7 flex-wrap">
+                <a href="#photography" class="nav-link active" data-target="photography">Photography</a>
                 <a href="#code-projects" class="nav-link" data-target="code-projects">Dev</a>
                 <a href="#about-me" class="nav-link" data-target="about-me">About</a>
                 <a href="#contact" class="nav-link" data-target="contact">Contact</a>
 
-                <button id="theme-toggle" type="button"
-                    class="text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-700 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-zinc-700 rounded-lg text-sm p-2 transition-colors duration-300 ml-4">
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                <button id="theme-toggle" type="button" class="theme-toggle-btn ml-1"
+                    aria-label="Toggle warm light or evening dark mode" title="Switch paper / evening theme">
+                    <!-- Hand-drawn Crescent Moon (shown in light mode) -->
+                    <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4 ink-stroke" viewBox="0 0 24 24" fill="none"
+                        stroke-width="1.8">
+                        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+                        <path d="M17.5 4.5v2M16.5 5.5h2" stroke-width="1.6" />
                     </svg>
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hand-drawn Sun (shown in dark mode) -->
+                    <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 ink-stroke" viewBox="0 0 24 24" fill="none"
+                        stroke-width="1.8">
+                        <circle cx="12" cy="12" r="4.2" fill="var(--accent-clay-soft)" />
                         <path
-                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.32a1 1 0 011.415 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-1.78 4.68a1 1 0 010 1.415l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zm-4.22-1.32a1 1 0 01-1.415 0l-.707-.707a1 1 0 011.414-1.414l.707.707a1 1 0 010 1.414zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm1.78-4.68a1 1 0 010-1.415l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z"
-                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                            d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
                     </svg>
                 </button>
             </div>
         </nav>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
-        <!-- Photography Section (Main Focus) -->
-        <section id="photography" class="content-section pb-20 active">
-            <div id="photo-gallery">
-                <!-- Image elements will be inserted here with asymmetrical masonry flow -->
-            </div>
-        </section>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-20">
 
-        <!-- Code Projects Section (Hidden by default, shown on click) -->
-        <section id="code-projects" class="content-section pt-16 pb-20 mt-8">
-            <h2
-                class="text-3xl font-light tracking-wider mb-10 text-center text-gray-900 dark:text-zinc-100 uppercase transition-colors">
-                Work Experience
-            </h2>
-            <div class="max-w-4xl mx-auto space-y-8">
-                <!-- Resume Content Start -->
-                <div
-                    class="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 mb-8 text-gray-800 dark:text-zinc-200 transition-colors">
-                    <h3 class="text-2xl font-bold mb-2">Daniel Phan</h3>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <a href="tel:1-909-331-2459" class="text-blue-600 hover:underline"><i class="fas fa-phone"></i>
-                            (909) 331-2459</a>
-                        <a href="mailto:daniel.phan123@gmail.com" class="text-blue-600 hover:underline"><i
-                                class="fas fa-envelope"></i> Email me</a>
-                        <a href="https://www.linkedin.com/in/danielqphan/" class="text-blue-600 hover:underline"><i
-                                class="fab fa-linkedin-in"></i> /danielqphan</a>
-                        <a href="https://github.com/textured" class="text-blue-600 hover:underline"><i
-                                class="fab fa-github"></i> Github</a>
-                        <a href="https://drive.google.com/file/d/1LDYGUcUivL8Wf0RyTPZyaFcvbzKt859y/view?usp=drive_link"
-                            class="text-blue-600 hover:underline"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>
-                            Resume</a>
+        <!-- ================================================================
+             01 / PHOTOGRAPHY SECTION
+             ================================================================ -->
+        <section id="photography" class="content-section active">
+            <!-- Whimsical Editorial Intro Banner -->
+            <div class="gallery-intro-banner">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+                    <div class="max-w-xl">
+                        <div class="editorial-eyebrow mb-2.5">
+                            <span class="dot"></span>
+                            <span>01 / Contact Sheet &amp; Field Observations</span>
+                        </div>
+                        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
+                            Quiet moments, warm light, and <em class="text-[var(--accent-clay)]">curious corners</em>.
+                        </h2>
+                        <p class="mt-2.5 text-sm sm:text-base text-[var(--ink-secondary)]">
+                            A rotating contact sheet of frames gathered along the way — click any photograph to step
+                            into the darkroom viewer.
+                        </p>
+                        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                            <button id="shuffle-gallery-btn" type="button" class="pill-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="ink-stroke"
+                                    stroke-width="1.9">
+                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                                </svg>
+                                <span>Shuffle layout</span>
+                            </button>
+                            <span id="gallery-count-pill"
+                                class="font-mono-label text-xs px-3 py-1.5 rounded-full border border-[var(--border-subtle)] text-[var(--ink-secondary)] bg-[var(--bg-canvas)]">
+                                18 frames
+                            </span>
+                        </div>
                     </div>
-                    <h4 class="font-semibold mt-4 mb-2">Education</h4>
-                    <div class="mb-2">University of California, Irvine</div>
-                    <div class="mb-2">Bachelor of Science in Computer Science and Engineering (Sept 2014—June 2019)
-                    </div>
-                    <div class="mb-2">Minor in Statistics</div>
-                    <h4 class="font-semibold mt-4 mb-2">Experience</h4>
-                    <div class="mb-2">Atlassian, Senior Software Engineer (August 2021—Present)</div>
-                    <div class="mb-2">Toshiba America Business Solutions, Software Engineer (April 2021—August 2021)
-                    </div>
-                    <div class="mb-2">DealerClick Software, Junior Software Engineer Intern (June 2018—June 2019)</div>
-                    <div class="mb-2">University of California, Irvine, Lab Tutor (Sep 2017—Dec 2017)</div>
-                    <h4 class="font-semibold mt-4 mb-2">Projects</h4>
-                    <div class="mb-2">American Sign Language Translator (Sep 2018—June 2019)</div>
-                    <div class="mb-2">Discord-bot (July 2017—Ongoing)</div>
-                    <div class="mb-2">Othello and AI (Fall 2016 / Spring 2017)</div>
-                    <div class="mb-2">Optical Character Recognition (Winter 2016)</div>
 
+                    <!-- Anthropic-inspired Hand-Drawn Camera & Dragonfly Vignette -->
+                    <div class="hidden sm:block shrink-0 pr-2" aria-hidden="true">
+                        <svg width="210" height="132" viewBox="0 0 210 132" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Warm Organic Color Blocks -->
+                            <path d="M24 38 C20 18, 62 12, 92 22 C118 30, 122 80, 96 104 C72 126, 26 112, 22 80 Z"
+                                class="swatch-terracotta" />
+                            <circle cx="152" cy="54" r="34" class="swatch-sage" />
+                            <ellipse cx="144" cy="100" rx="44" ry="16" class="swatch-ochre" />
+
+                            <!-- Hand-drawn Rangefinder Camera (X100VI nod) -->
+                            <g class="ink-stroke" stroke-width="2">
+                                <rect x="44" y="44" width="76" height="50" rx="10" fill="var(--bg-surface)" />
+                                <!-- Top dial & viewfinder hump -->
+                                <path d="M56 44 L60 35 H80 L84 44" fill="var(--bg-surface)" />
+                                <rect x="94" y="37" width="14" height="7" rx="2" fill="var(--accent-clay-soft)" />
+                                <!-- Shutter button -->
+                                <path d="M101 37 V33" stroke-width="2.4" />
+                                <!-- Viewfinder window -->
+                                <rect x="52" y="52" width="12" height="9" rx="2.5" fill="var(--swatch-sky)" />
+                                <!-- Lens rings -->
+                                <circle cx="88" cy="70" r="18" fill="var(--bg-tinted)" />
+                                <circle cx="88" cy="70" r="11" fill="var(--bg-surface)" />
+                                <circle cx="88" cy="70" r="4.5" fill="var(--accent-clay)" />
+                                <!-- Little glint inside lens -->
+                                <path d="M84 65.5 L86 67" stroke-width="1.8" />
+                            </g>
+
+                            <!-- Whimsical Hovering Dragonfly (signature photo nod!) -->
+                            <g class="animate-float ink-stroke" stroke-width="1.8">
+                                <!-- Wings -->
+                                <path d="M154 44 C140 24, 120 26, 124 38 C127 46, 144 48, 154 46"
+                                    fill="var(--bg-surface)" fill-opacity="0.75" />
+                                <path d="M155 47 C139 46, 126 54, 132 61 C138 66, 150 56, 156 50"
+                                    fill="var(--bg-surface)" fill-opacity="0.65" />
+                                <path d="M158 44 C172 23, 192 27, 187 39 C184 47, 168 48, 158 46"
+                                    fill="var(--bg-surface)" fill-opacity="0.75" />
+                                <path d="M157 48 C173 47, 184 56, 178 62 C172 67, 162 56, 157 50"
+                                    fill="var(--bg-surface)" fill-opacity="0.65" />
+                                <!-- Body & tail -->
+                                <circle cx="156" cy="40" r="3.4" fill="var(--accent-clay)" />
+                                <path d="M156 44 C156 56, 154 68, 149 80" stroke-width="2.4" />
+                                <path d="M154 55 H158 M153 63 H157 M151 71 H155" stroke-width="1.3" />
+                            </g>
+
+                            <!-- Botanical sprig & twinkling stars -->
+                            <g class="ink-stroke" stroke-width="1.6">
+                                <path d="M24 106 C28 96, 36 90, 42 86" />
+                                <path d="M31 97 C24 94, 22 86, 29 86 C34 86, 35 92, 31 97 Z"
+                                    fill="var(--swatch-sage)" />
+                                <path d="M36 92 C41 85, 48 87, 45 93 C43 96, 38 96, 36 92 Z"
+                                    fill="var(--swatch-sage)" />
+                            </g>
+
+                            <g class="animate-sparkle ink-stroke" stroke-width="1.6">
+                                <path d="M188 78 L190 83 L195 85 L190 87 L188 92 L186 87 L181 85 L186 83 Z"
+                                    fill="var(--accent-clay)" />
+                                <path d="M28 24 L29.5 28 L33.5 29.5 L29.5 31 L28 35 L26.5 31 L22.5 29.5 L26.5 28 Z"
+                                    fill="var(--bg-surface)" />
+                            </g>
+                        </svg>
+                    </div>
                 </div>
-                <!-- Resume Content End -->
+            </div>
+
+            <!-- Masonry Photo Grid -->
+            <div id="photo-gallery">
+                <!-- Gallery items injected by JS -->
             </div>
         </section>
 
-        <!-- About Me Section (Hidden by default, shown on click) -->
-        <section id="about-me" class="content-section pt-16 pb-20 mt-8">
-            <div class="max-w-4xl mx-auto p-8 rounded-lg bg-white dark:bg-zinc-800 shadow-md transition-colors">
-                <div class="flex flex-col md:flex-row items-center md:items-start space-y-8 md:space-y-0 md:space-x-12">
-                    <img src="assets/avatar.jpg" alt="Profile Picture"
-                        class="w-40 h-40 object-cover rounded-full border border-gray-300 dark:border-zinc-600">
-                    <div>
-                        <h3 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-zinc-100 transition-colors">The
-                            intersection of light and logic.</h3>
-                        <p class="text-lg mb-4 text-gray-600 dark:text-zinc-300 transition-colors">
-                            I'm a <strong>digital artist and developer</strong> focused on crafting clean, functional
-                            experiences, whether that's through robust web applications or compelling photographic
-                            narratives. My work is defined by precision, attention to detail, and a deep understanding
-                            of structure—traits I value in both code and composition.
+        <!-- ================================================================
+             02 / DEV & EXPERIENCE SECTION
+             ================================================================ -->
+        <section id="code-projects" class="content-section pt-2 pb-12">
+            <!-- Editorial Section Header -->
+            <div class="editorial-card p-6 sm:p-9 mb-8 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div class="max-w-2xl">
+                        <div class="editorial-eyebrow mb-2.5">
+                            <span class="dot"></span>
+                            <span>02 / Engineering &amp; Craft</span>
+                        </div>
+                        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight">
+                            Work Experience &amp; <em class="text-[var(--accent-clay)]">Selected Builds</em>
+                        </h2>
+                        <p class="mt-3 text-base text-[var(--ink-secondary)]">
+                            Building resilient backend systems, distributed workflows, and thoughtful software — with
+                            the same eye for clarity I bring behind a lens.
                         </p>
-                        <p class="text-lg text-gray-600 dark:text-zinc-300 transition-colors">
-                            When not optimizing a database query or building a new UI component, I'm usually exploring
-                            the outdoors, capturing the quiet moments between events. This portfolio is where these two
-                            passions—the technical and the visual—converge.
-                        </p>
-                        <!-- Animated Kaomoji -->
-                        <div id="kaomoji" class="mt-4 text-2xl text-center select-none"></div>
-                        <script>
-                            // Animated Kaomoji
-                            const kaomojiFrames = [
-                                '(=^･ω･^=)',
-                                '(=^‥^=)',
-                                '(=^･ｪ･^=)',
-                                '(=^･o･^=)',
-                                '(=^･∀･^=)',
-                                '(=^･ω･^=)ﾉ',
-                            ];
-                            let kaomojiIndex = 0;
-                            setInterval(() => {
-                                document.getElementById('kaomoji').textContent = kaomojiFrames[kaomojiIndex];
-                                kaomojiIndex = (kaomojiIndex + 1) % kaomojiFrames.length;
-                            }, 700);
-                        </script>
-                        <!-- End Animated Kaomoji -->
-                        <div class="mt-8">
-                            <h4 class="text-xl font-semibold mb-2 text-gray-800 dark:text-zinc-100 transition-colors">
-                                Tools</h4>
-                            <div class="mb-4 text-gray-600 dark:text-zinc-300 transition-colors">
-                                <span class="font-medium">Programming:</span>
-                                <span class="ml-2">Java, Kotlin, Spring Boot, AWS, Netflix Conductor</span>
+
+                        <!-- Quick Contact & Profile Pills -->
+                        <div class="mt-5 flex flex-wrap gap-2.5">
+                            <a href="https://drive.google.com/file/d/1LDYGUcUivL8Wf0RyTPZyaFcvbzKt859y/view?usp=drive_link"
+                                target="_blank" rel="noopener" class="pill-btn pill-btn-primary">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg>
+                                <span>Resume PDF</span>
+                            </a>
+                            <a href="https://github.com/textured" target="_blank" rel="noopener" class="pill-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/danielqphan/" target="_blank" rel="noopener"
+                                class="pill-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                                <span>/danielqphan</span>
+                            </a>
+                            <a href="mailto:daniel.phan123@gmail.com" class="pill-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                                    <path d="M22 6l-10 7L2 6" />
+                                </svg>
+                                <span>Email</span>
+                            </a>
+                            <a href="tel:1-909-331-2459" class="pill-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                                <span>(909) 331-2459</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hand-Drawn Engineering Notebook & Coffee Mug Spot Illustration -->
+                    <div class="hidden md:block shrink-0" aria-hidden="true">
+                        <svg width="180" height="135" viewBox="0 0 180 135" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Warm organic backdrop shapes -->
+                            <rect x="18" y="20" width="94" height="90" rx="28" class="swatch-sky" />
+                            <circle cx="132" cy="84" r="34" class="swatch-terracotta" />
+                            <circle cx="122" cy="34" r="18" class="swatch-ochre" />
+
+                            <!-- Open Sketchbook / Code Notebook -->
+                            <g class="ink-stroke" stroke-width="1.9">
+                                <path d="M28 42 C46 38, 62 42, 74 48 V102 C62 96, 46 93, 28 96 Z"
+                                    fill="var(--bg-surface)" />
+                                <path d="M120 42 C102 38, 86 42, 74 48 V102 C86 96, 102 93, 120 96 Z"
+                                    fill="var(--bg-surface)" />
+                                <!-- Code lines & tiny geometric diagram -->
+                                <path d="M38 56 H62 M38 66 H56 M38 76 H64 M38 85 H52" stroke-width="1.5" />
+                                <path d="M84 56 L92 64 L84 72" stroke-width="1.6" />
+                                <path d="M97 72 H109" stroke-width="1.6" />
+                                <circle cx="96" cy="84" r="4" fill="var(--accent-clay)" />
+                            </g>
+
+                            <!-- Steaming Coffee Mug -->
+                            <g class="ink-stroke" stroke-width="1.9">
+                                <path d="M128 70 H156 V96 C156 103, 150 107, 142 107 C134 107, 128 103, 128 96 Z"
+                                    fill="var(--bg-surface)" />
+                                <path d="M156 76 C165 76, 166 91, 156 92" />
+                                <!-- Whimsical steam curls -->
+                                <path class="animate-float" d="M137 62 C134 56, 141 52, 138 46" stroke-width="1.5" />
+                                <path class="animate-float" d="M147 61 C144 55, 151 51, 148 44" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Little floating sparkle -->
+                            <path class="animate-sparkle ink-stroke" stroke-width="1.5" fill="var(--bg-surface)"
+                                d="M122 25 L124 31 L130 33 L124 35 L122 41 L120 35 L114 33 L120 31 Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Editorial Spread: Experience Timeline + Education -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+                <!-- Experience Column -->
+                <div class="lg:col-span-8 editorial-card p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-serif-editorial text-2xl font-normal">Experience</h3>
+                        <span class="font-mono-label text-xs text-[var(--ink-muted)] uppercase">2017 — Present</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                <h4 class="text-lg font-semibold">Atlassian</h4>
+                                <span
+                                    class="font-mono-label text-xs px-2.5 py-0.5 rounded-full bg-[var(--accent-clay-soft)] text-[var(--accent-clay-deep)] w-fit">
+                                    Aug 2021 — Present
+                                </span>
                             </div>
-                            <div class="text-gray-600 dark:text-zinc-300 transition-colors">
-                                <span class="font-medium">Gear:</span>
-                                <span class="ml-2">Sony a7IV with (GM 2 24-70mm), Fujifilm X100VI, Laptop, Mechanical
-                                    Keyboard</span>
+                            <p class="text-[var(--ink-secondary)] mt-0.5">Senior Software Engineer</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                <h4 class="text-lg font-semibold">Toshiba America Business Solutions</h4>
+                                <span class="font-mono-label text-xs text-[var(--ink-muted)]">
+                                    Apr 2021 — Aug 2021
+                                </span>
+                            </div>
+                            <p class="text-[var(--ink-secondary)] mt-0.5">Software Engineer</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                <h4 class="text-lg font-semibold">DealerClick Software</h4>
+                                <span class="font-mono-label text-xs text-[var(--ink-muted)]">
+                                    Jun 2018 — Jun 2019
+                                </span>
+                            </div>
+                            <p class="text-[var(--ink-secondary)] mt-0.5">Junior Software Engineer Intern</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                <h4 class="text-lg font-semibold">University of California, Irvine</h4>
+                                <span class="font-mono-label text-xs text-[var(--ink-muted)]">
+                                    Sep 2017 — Dec 2017
+                                </span>
+                            </div>
+                            <p class="text-[var(--ink-secondary)] mt-0.5">Lab Tutor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Archival Card -->
+                <div class="lg:col-span-4 editorial-card p-6 sm:p-8 flex flex-col justify-between bg-[var(--bg-surface)]">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-serif-editorial text-2xl font-normal">Education</h3>
+                            <div class="w-11 h-11 rounded-2xl border border-[var(--border-strong)] flex items-center justify-center"
+                                style="background-color: var(--swatch-ochre);" aria-hidden="true">
+                                <!-- Hand-drawn graduation mortarboard & book -->
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="ink-stroke"
+                                    stroke-width="1.8">
+                                    <path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5Z" fill="var(--bg-surface)" />
+                                    <path d="M6.5 11.5v5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-5" />
+                                    <path d="M21.5 9.5v5.5" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <h4 class="text-lg font-semibold leading-snug">University of California, Irvine</h4>
+                            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                                Bachelor of Science in Computer Science and Engineering
+                            </p>
+                            <div
+                                class="inline-block font-mono-label text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-tinted)] text-[var(--ink-secondary)]">
+                                Minor in Statistics
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-[var(--border-subtle)] flex items-center justify-between">
+                        <span class="font-mono-label text-xs text-[var(--ink-muted)]">SEPT 2014 — JUNE 2019</span>
+                        <span class="font-serif-editorial italic text-sm text-[var(--accent-clay)]">Zot!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Projects Grid with Hand-Drawn Spot Art -->
+            <div>
+                <div class="flex items-baseline justify-between mb-4 px-1">
+                    <h3 class="font-serif-editorial text-2xl font-normal">Selected Projects</h3>
+                    <span class="font-mono-label text-xs text-[var(--ink-muted)] uppercase">4 entries</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Project 1: ASL Translator -->
+                    <div class="editorial-card editorial-card-interactive p-5 sm:p-6 flex items-start gap-4">
+                        <div class="project-swatch" style="background-color: var(--swatch-terracotta);"
+                            aria-hidden="true">
+                            <!-- Hand-drawn signing hand with signal sparks -->
+                            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" class="ink-stroke"
+                                stroke-width="1.8">
+                                <path
+                                    d="M14 27V14.5a1.8 1.8 0 0 1 3.6 0V19m0-6.5a1.8 1.8 0 0 1 3.6 0V19m0-4.5a1.8 1.8 0 0 1 3.6 0V22c0 4.5-3.2 7.5-7.8 7.5h-1.2c-3.8 0-6.4-2.5-7.4-5.8l-1.5-4.3a1.7 1.7 0 0 1 3-1.5L14 21"
+                                    fill="var(--bg-surface)" />
+                                <path d="M25 8.5l2.5-2M27.5 13H31M9 9.5L6.5 8" stroke-width="1.6" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-mono-label text-[11px] text-[var(--ink-muted)] uppercase">Sep 2018 — Jun
+                                2019</div>
+                            <h4 class="font-serif-editorial text-xl font-medium mt-0.5">American Sign Language
+                                Translator</h4>
+                            <p class="text-sm text-[var(--ink-secondary)] mt-1.5">
+                                Translating hand gestures into readable language — bridging computer vision and human
+                                communication.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Discord-bot -->
+                    <div class="editorial-card editorial-card-interactive p-5 sm:p-6 flex items-start gap-4">
+                        <div class="project-swatch" style="background-color: var(--swatch-sky);" aria-hidden="true">
+                            <!-- Whimsical little friendly bot -->
+                            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" class="ink-stroke"
+                                stroke-width="1.8">
+                                <path d="M18 7v4" />
+                                <circle cx="18" cy="6" r="2" fill="var(--accent-clay)" />
+                                <rect x="8" y="11" width="20" height="16" rx="6" fill="var(--bg-surface)" />
+                                <circle cx="14.2" cy="18.5" r="1.7" class="ink-fill" />
+                                <circle cx="21.8" cy="18.5" r="1.7" class="ink-fill" />
+                                <path d="M14.5 22.8c1.5 1.4 5.5 1.4 7 0" />
+                                <path d="M6 17v4M30 17v4" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-mono-label text-[11px] text-[var(--accent-clay-deep)] uppercase">Jul 2017 —
+                                Ongoing</div>
+                            <h4 class="font-serif-editorial text-xl font-medium mt-0.5">Discord-bot</h4>
+                            <p class="text-sm text-[var(--ink-secondary)] mt-1.5">
+                                A long-running community companion bot built for playful server utilities, automation,
+                                and experiments.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Othello and AI -->
+                    <div class="editorial-card editorial-card-interactive p-5 sm:p-6 flex items-start gap-4">
+                        <div class="project-swatch" style="background-color: var(--swatch-sage);" aria-hidden="true">
+                            <!-- Hand-drawn Othello grid & pieces -->
+                            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" class="ink-stroke"
+                                stroke-width="1.8">
+                                <rect x="7" y="7" width="22" height="22" rx="4" fill="var(--bg-surface)" />
+                                <path d="M18 7v22M7 18h22" stroke-width="1.5" />
+                                <circle cx="12.5" cy="12.5" r="3" class="ink-fill" />
+                                <circle cx="23.5" cy="23.5" r="3" class="ink-fill" />
+                                <circle cx="23.5" cy="12.5" r="3" fill="var(--accent-clay-soft)" />
+                                <circle cx="12.5" cy="23.5" r="3" fill="var(--accent-clay-soft)" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-mono-label text-[11px] text-[var(--ink-muted)] uppercase">Fall 2016 /
+                                Spring 2017</div>
+                            <h4 class="font-serif-editorial text-xl font-medium mt-0.5">Othello and AI</h4>
+                            <p class="text-sm text-[var(--ink-secondary)] mt-1.5">
+                                Strategic game engine and adversarial search AI exploring heuristics and lookahead
+                                decision trees.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: OCR -->
+                    <div class="editorial-card editorial-card-interactive p-5 sm:p-6 flex items-start gap-4">
+                        <div class="project-swatch" style="background-color: var(--swatch-ochre);" aria-hidden="true">
+                            <!-- Hand-drawn magnifying lens scanning letter A -->
+                            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" class="ink-stroke"
+                                stroke-width="1.8">
+                                <circle cx="16" cy="16" r="9.5" fill="var(--bg-surface)" />
+                                <path d="M23 23l6.5 6.5" stroke-width="2.4" />
+                                <path d="M12.5 20L16 11.5L19.5 20M13.8 17.5h4.4" stroke-width="1.7" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-mono-label text-[11px] text-[var(--ink-muted)] uppercase">Winter 2016</div>
+                            <h4 class="font-serif-editorial text-xl font-medium mt-0.5">Optical Character Recognition
+                            </h4>
+                            <p class="text-sm text-[var(--ink-secondary)] mt-1.5">
+                                Pattern recognition pipeline turning visual character strokes into structured digital
+                                text.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             03 / ABOUT ME SECTION
+             ================================================================ -->
+        <section id="about-me" class="content-section pt-2 pb-12">
+            <div class="max-w-4xl mx-auto">
+                <div class="editorial-card p-6 sm:p-10 relative overflow-hidden">
+                    <!-- Decorative Corner Botanical Doodle -->
+                    <svg class="hidden sm:block absolute top-5 right-6 opacity-75 pointer-events-none" width="74"
+                        height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                        <circle cx="54" cy="24" r="16" class="swatch-sage" />
+                        <path d="M22 62 C32 46, 44 36, 62 18" class="ink-stroke" stroke-width="1.6" />
+                        <path d="M40 44 C34 34, 42 26, 49 34 C51 37, 47 43, 40 44Z" class="swatch-terracotta ink-stroke"
+                            stroke-width="1.5" />
+                        <path d="M48 34 C56 38, 63 32, 57 25 C54 22, 48 27, 48 34Z" class="swatch-ochre ink-stroke"
+                            stroke-width="1.5" />
+                    </svg>
+
+                    <div class="editorial-eyebrow mb-4">
+                        <span class="dot"></span>
+                        <span>03 / About the Author</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
+                        <!-- Portrait & Interactive Studio Companion Cat -->
+                        <div class="flex flex-col items-center shrink-0">
+                            <div class="portrait-frame">
+                                <img src="assets/avatar.jpg" alt="Portrait of Daniel Phan" class="portrait-img">
+                            </div>
+
+                            <!-- Interactive Kaomoji Studio Companion -->
+                            <button id="kaomoji-card" type="button" class="kaomoji-card mt-7 w-52 text-center"
+                                title="Click to pet the studio cat!">
+                                <div class="font-mono-label text-[10px] uppercase text-[var(--ink-muted)] mb-1">
+                                    Studio Companion · click to pet
+                                </div>
+                                <div id="kaomoji" class="text-xl font-medium tracking-wide min-h-[2rem]">(=^･ω･^=)
+                                </div>
+                                <div id="kaomoji-mood"
+                                    class="font-serif-editorial italic text-xs text-[var(--accent-clay)] mt-0.5">
+                                    observing quietly
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Editorial Bio -->
+                        <div class="flex-1">
+                            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal leading-tight mb-5">
+                                The intersection of <em class="text-[var(--accent-clay)]">light</em> and logic.
+                            </h2>
+
+                            <div class="space-y-4 text-base sm:text-[1.04rem] text-[var(--ink-secondary)]">
+                                <p>
+                                    I'm a <strong class="font-semibold text-[var(--ink-primary)]">digital artist and
+                                        developer</strong> focused on crafting clean, functional experiences — whether
+                                    that's through robust web applications or compelling photographic narratives. My
+                                    work is defined by precision, attention to detail, and a deep appreciation for
+                                    structure — traits I value in both code and composition.
+                                </p>
+                                <p>
+                                    When not optimizing a database query or building a new UI component, I'm usually
+                                    exploring the outdoors, capturing the quiet moments between events. This portfolio
+                                    is where these two passions — the technical and the visual — converge.
+                                </p>
+                            </div>
+
+                            <!-- Tools & Gear Editorial Boxes -->
+                            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Programming Stack -->
+                                <div class="p-4 rounded-2xl bg-[var(--bg-tinted)] border border-[var(--border-subtle)]">
+                                    <div class="flex items-center gap-2.5 mb-3">
+                                        <span class="w-8 h-8 rounded-xl border border-[var(--border-strong)] flex items-center justify-center"
+                                            style="background-color: var(--swatch-sky);" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                class="ink-stroke" stroke-width="2">
+                                                <polyline points="8 6 2 12 8 18" />
+                                                <polyline points="16 6 22 12 16 18" />
+                                            </svg>
+                                        </span>
+                                        <h3 class="font-serif-editorial text-lg font-medium">Programming</h3>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="tool-chip">Java</span>
+                                        <span class="tool-chip">Kotlin</span>
+                                        <span class="tool-chip">Spring Boot</span>
+                                        <span class="tool-chip">AWS</span>
+                                        <span class="tool-chip">Netflix Conductor</span>
+                                    </div>
+                                </div>
+
+                                <!-- Camera & Desk Gear -->
+                                <div class="p-4 rounded-2xl bg-[var(--bg-tinted)] border border-[var(--border-subtle)]">
+                                    <div class="flex items-center gap-2.5 mb-3">
+                                        <span class="w-8 h-8 rounded-xl border border-[var(--border-strong)] flex items-center justify-center"
+                                            style="background-color: var(--swatch-terracotta);" aria-hidden="true">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                class="ink-stroke" stroke-width="2">
+                                                <path
+                                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                                <circle cx="12" cy="13" r="4" />
+                                            </svg>
+                                        </span>
+                                        <h3 class="font-serif-editorial text-lg font-medium">In the Bag</h3>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="tool-chip">Sony a7IV</span>
+                                        <span class="tool-chip">GM II 24–70mm</span>
+                                        <span class="tool-chip">Fujifilm X100VI</span>
+                                        <span class="tool-chip">Laptop</span>
+                                        <span class="tool-chip">Mechanical Keyboard</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -666,43 +664,133 @@
             </div>
         </section>
 
-        <!-- Contact Section (Mock) -->
-        <section id="contact" class="content-section pt-16 pb-20 mt-8">
-            <div
-                class="max-w-xl mx-auto p-8 rounded-lg bg-white dark:bg-zinc-800 shadow-md text-center space-y-4 text-lg text-gray-600 dark:text-zinc-300 transition-colors">
-                <p>Feel free to connect regarding development collaborations or print inquiries.</p>
-                <p class="font-medium text-gray-800 dark:text-zinc-200 transition-colors">Email: <a
-                        href="mailto:danielphan123@gmail.com"
-                        class="hover:text-gray-900 dark:hover:text-white underline transition-colors">danielphan123@gmail.com</a>
-                </p>
-                <p class="font-medium text-gray-800 dark:text-zinc-200 transition-colors">LinkedIn: <a
-                        href="https://www.linkedin.com/in/danielqphan/"
-                        class="hover:text-gray-900 dark:hover:text-white underline transition-colors" target="_blank"
-                        rel="noopener">/danielqphan</a></p>
+        <!-- ================================================================
+             04 / CONTACT SECTION — ILLUSTRATED POSTCARD
+             ================================================================ -->
+        <section id="contact" class="content-section pt-4 pb-12">
+            <div class="max-w-3xl mx-auto">
+                <div class="postcard p-7 sm:p-10">
+                    <!-- Top Postcard Row: Eyebrow + Postage Stamp -->
+                    <div class="flex justify-between items-start gap-4 mb-6">
+                        <div>
+                            <div class="editorial-eyebrow mb-2">
+                                <span class="dot"></span>
+                                <span>04 / Correspondence</span>
+                            </div>
+                            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal">
+                                Send a <em class="text-[var(--accent-clay)]">postcard</em>.
+                            </h2>
+                        </div>
+
+                        <!-- Hand-drawn Postage Stamp & Cancellation Waves -->
+                        <div class="flex items-center gap-2 shrink-0" aria-hidden="true">
+                            <svg class="hidden sm:block opacity-50" width="56" height="46" viewBox="0 0 60 50"
+                                fill="none">
+                                <path d="M2 12 Q 16 6, 30 12 T 58 12" class="ink-stroke" stroke-width="1.3" />
+                                <path d="M2 24 Q 16 18, 30 24 T 58 24" class="ink-stroke" stroke-width="1.3" />
+                                <path d="M2 36 Q 16 30, 30 36 T 58 36" class="ink-stroke" stroke-width="1.3" />
+                            </svg>
+                            <div class="postcard-stamp">
+                                <span class="font-mono-label text-[9px] uppercase tracking-widest">AIR MAIL</span>
+                                <!-- Tiny hand-drawn sun & lens stamp -->
+                                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="14" class="swatch-terracotta" />
+                                    <path d="M10 34 C16 25, 22 28, 28 22 C33 17, 36 22, 40 34 Z"
+                                        fill="var(--swatch-sage)" class="ink-stroke" stroke-width="1.5" />
+                                    <circle cx="22" cy="16" r="4" fill="var(--bg-surface)" class="ink-stroke"
+                                        stroke-width="1.5" />
+                                </svg>
+                                <span class="font-mono-label text-[9px]">CA · 01¢</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Postcard Split Body -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-4 border-t border-[var(--border-subtle)]">
+                        <div class="md:col-span-7 space-y-4">
+                            <p class="font-serif-editorial text-xl leading-relaxed text-[var(--ink-primary)]">
+                                Always happy to chat about software engineering, creative collaborations, camera gear,
+                                or print inquiries.
+                            </p>
+                            <p class="text-sm text-[var(--ink-secondary)]">
+                                Drop a note anytime — I read every message and usually reply over a warm cup of
+                                coffee.
+                            </p>
+
+                            <div class="pt-2 flex flex-wrap gap-2.5">
+                                <a href="mailto:daniel.phan123@gmail.com" class="pill-btn pill-btn-primary">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 2L11 13" />
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                    </svg>
+                                    <span>Write an email</span>
+                                </a>
+                                <button id="copy-email-btn" type="button" class="pill-btn"
+                                    data-email="daniel.phan123@gmail.com">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                    <span>Copy email</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right "Address Lines" Column -->
+                        <div
+                            class="md:col-span-5 md:border-l md:border-[var(--border-subtle)] md:pl-7 postcard-lines space-y-4">
+                            <div>
+                                <div class="font-mono-label text-[10px] uppercase text-[var(--ink-muted)]">Electronic
+                                    Mail</div>
+                                <a href="mailto:daniel.phan123@gmail.com"
+                                    class="text-sm font-medium hover:text-[var(--accent-clay)] transition-colors break-all">
+                                    daniel.phan123@gmail.com
+                                </a>
+                            </div>
+
+                            <div>
+                                <div class="font-mono-label text-[10px] uppercase text-[var(--ink-muted)]">LinkedIn
+                                </div>
+                                <a href="https://www.linkedin.com/in/danielqphan/" target="_blank" rel="noopener"
+                                    class="text-sm font-medium hover:text-[var(--accent-clay)] transition-colors">
+                                    linkedin.com/in/danielqphan
+                                </a>
+                            </div>
+
+                            <div>
+                                <div class="font-mono-label text-[10px] uppercase text-[var(--ink-muted)]">GitHub</div>
+                                <a href="https://github.com/textured" target="_blank" rel="noopener"
+                                    class="text-sm font-medium hover:text-[var(--accent-clay)] transition-colors">
+                                    github.com/textured
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer
-        class="mt-12 py-8 border-t border-gray-100 dark:border-zinc-800 text-center text-gray-400 dark:text-zinc-500 transition-colors">
-        <p class="text-sm">&copy; 2025 Daniel Phan. All Rights Reserved. Minimalist Design.</p>
-    </footer>
-
-    <!-- Simple Custom Message Overlay -->
-    <div id="message-modal"
-        class="fixed inset-0 bg-black bg-opacity-10 dark:bg-opacity-50 hidden items-center justify-center z-[100] transition-opacity duration-300">
+    <!-- Warm Editorial Colophon Footer -->
+    <footer class="mt-8 py-10 border-t border-[var(--border-subtle)]">
         <div
-            class="bg-white dark:bg-zinc-800 p-6 rounded-md shadow-xl max-w-sm w-full border border-gray-300 dark:border-zinc-700 transition-colors">
-            <h4 class="text-xl font-bold mb-3 text-gray-800 dark:text-white">Information</h4>
-            <p id="modal-text" class="text-gray-600 dark:text-zinc-400 mb-4"></p>
-            <button onclick="closeMessage()"
-                class="w-full bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 dark:hover:bg-zinc-600 text-gray-800 dark:text-white font-bold py-2 rounded-sm transition-colors duration-300 text-sm">
-                Close
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
+            <div class="flex items-center gap-2.5">
+                <svg class="animate-spin-slow ink-stroke" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+                </svg>
+                <span>&copy; 2026 Daniel Phan · Crafted with light, logic, and warm paper.</span>
+            </div>
+            <button id="back-to-top-btn" type="button"
+                class="font-mono-label text-xs uppercase hover:text-[var(--accent-clay)] transition-colors cursor-pointer bg-transparent border-0 text-[var(--ink-muted)]">
+                Back to top ↑
             </button>
         </div>
-    </div>
-
+    </footer>
 
     <script>
         // --- DATA STRUCTURE FOR EASY MAINTENANCE ---
@@ -712,7 +800,7 @@
 
         // 2. To add a new photo, simply place the file in the above folder
         //    and add its filename and caption to this map.
-        // photographyMap now supports single images or groups:
+        // photographyMap supports single images or groups:
         // 'main.jpg': { images: ['main.jpg', 'variation1.jpg', ...], caption: 'Caption' }
         const photographyMap = {
             'dragon_fly.JPG': { images: ['dragon_fly.JPG', 'dragon_fly_wide.JPG'], caption: 'Dragon Fly' },
@@ -735,65 +823,155 @@
             'DSCF0102.JPG': { images: ['DSCF0102.JPG'], caption: '' },
         };
 
-        // Helper function to create a title from a filename
-        const generateTitle = (filename) => {
-            // Remove file extension and clean up placeholder naming structure
-            let name = filename.split('.').slice(0, -1).join('.');
-
-            // Replace underscores/hyphens with spaces and capitalize each word
-            name = name.replace(/[-_]/g, ' ');
-
-            return name
-                .split(' ')
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(' ');
-        };
-
-
-        // --- GALLERY RENDERING LOGIC ---
         document.addEventListener('DOMContentLoaded', () => {
-            // --- NAVIGATION LOGIC ---
+            // --- TOAST HELPER ---
+            const toastBanner = document.getElementById('toast-banner');
+            let toastTimer = null;
+            function showToast(message) {
+                if (!toastBanner) return;
+                toastBanner.textContent = message;
+                toastBanner.classList.add('visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.remove('visible');
+                }, 2400);
+            }
+
+            // --- NAVIGATION & HASH ROUTING ---
             const navLinks = document.querySelectorAll('.nav-link');
             const sections = document.querySelectorAll('.content-section');
+            const validTargets = new Set(Array.from(sections).map(s => s.id));
+
+            function activateSection(targetId, updateHash = true) {
+                if (!validTargets.has(targetId)) targetId = 'photography';
+
+                navLinks.forEach(l => {
+                    l.classList.toggle('active', l.getAttribute('data-target') === targetId);
+                });
+
+                sections.forEach(sec => {
+                    sec.classList.toggle('active', sec.id === targetId);
+                });
+
+                if (updateHash && window.location.hash !== `#${targetId}`) {
+                    history.replaceState(null, '', `#${targetId}`);
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
 
             navLinks.forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const targetId = link.getAttribute('data-target');
-
-                    // Update Nav State
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    link.classList.add('active');
-
-                    // Update Section State
-                    sections.forEach(sec => {
-                        sec.classList.remove('active');
-                        if (sec.id === targetId) {
-                            sec.classList.add('active');
-                        }
-                    });
+                    activateSection(link.getAttribute('data-target'));
                 });
             });
 
-            // Also handle the site title click
-            const siteTitleLink = document.querySelector('h1 a');
-            if (siteTitleLink) {
-                siteTitleLink.addEventListener('click', (e) => {
+            const brandLink = document.getElementById('site-brand-link');
+            if (brandLink) {
+                brandLink.addEventListener('click', (e) => {
                     e.preventDefault();
-                    // Activate Photography
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    const photoLink = document.querySelector('.nav-link[data-target="photography"]');
-                    if (photoLink) photoLink.classList.add('active');
-
-                    sections.forEach(sec => {
-                        sec.classList.remove('active');
-                    });
-                    const photoSection = document.getElementById('photography');
-                    if (photoSection) photoSection.classList.add('active');
+                    activateSection('photography');
                 });
             }
 
+            window.addEventListener('hashchange', () => {
+                const hash = window.location.hash.replace('#', '');
+                if (validTargets.has(hash)) {
+                    activateSection(hash, false);
+                }
+            });
+
+            // Initialize section from URL hash if present
+            const initialHash = window.location.hash.replace('#', '');
+            if (validTargets.has(initialHash)) {
+                activateSection(initialHash, false);
+            }
+
+            // --- BACK TO TOP ---
+            const backToTopBtn = document.getElementById('back-to-top-btn');
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // --- COPY EMAIL BUTTON ---
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', async () => {
+                    const email = copyEmailBtn.getAttribute('data-email');
+                    try {
+                        await navigator.clipboard.writeText(email);
+                        showToast('Copied email to clipboard ✦');
+                    } catch {
+                        showToast(`Email: ${email}`);
+                    }
+                });
+            }
+
+            // --- INTERACTIVE KAOMOJI STUDIO CAT ---
+            const kaomojiEl = document.getElementById('kaomoji');
+            const kaomojiMoodEl = document.getElementById('kaomoji-mood');
+            const kaomojiCard = document.getElementById('kaomoji-card');
+
+            const kaomojiFrames = [
+                '(=^･ω･^=)',
+                '(=^‥^=)',
+                '(=^･ｪ･^=)',
+                '(=^･o･^=)',
+                '(=^･∀･^=)',
+                '(=^･ω･^=)ﾉ',
+            ];
+            const happyPetFrames = [
+                '(=^･ω･^=)♡',
+                '(=^▽^=)♪',
+                '(^・ω・^ )✦',
+                '(=´∇｀=)ﾉ',
+            ];
+            const happyMoods = [
+                'purring softly...',
+                'appreciates the headpats!',
+                'warm & cozy',
+                'inspired by the lighting',
+            ];
+
+            let kaomojiIndex = 0;
+            let petOverrideUntil = 0;
+
+            if (kaomojiEl) {
+                setInterval(() => {
+                    if (Date.now() < petOverrideUntil) return;
+                    kaomojiEl.textContent = kaomojiFrames[kaomojiIndex];
+                    if (kaomojiMoodEl) kaomojiMoodEl.textContent = 'observing quietly';
+                    kaomojiIndex = (kaomojiIndex + 1) % kaomojiFrames.length;
+                }, 750);
+            }
+
+            if (kaomojiCard && kaomojiEl) {
+                kaomojiCard.addEventListener('click', (e) => {
+                    petOverrideUntil = Date.now() + 2400;
+                    const pick = Math.floor(Math.random() * happyPetFrames.length);
+                    kaomojiEl.textContent = happyPetFrames[pick];
+                    if (kaomojiMoodEl) kaomojiMoodEl.textContent = happyMoods[pick];
+
+                    // Spawn whimsical floating terracotta sparkle/heart
+                    const spark = document.createElement('span');
+                    spark.className = 'floating-heart';
+                    spark.textContent = Math.random() > 0.45 ? '♥' : '✦';
+                    const rect = kaomojiCard.getBoundingClientRect();
+                    const offsetX = e.clientX ? (e.clientX - rect.left) : rect.width / 2;
+                    spark.style.left = `${Math.max(18, Math.min(rect.width - 24, offsetX))}px`;
+                    spark.style.top = '10px';
+                    kaomojiCard.appendChild(spark);
+                    setTimeout(() => spark.remove(), 1100);
+                });
+            }
+
+            // --- GALLERY & ENHANCED DARKROOM LIGHTBOX ---
             const galleryContainer = document.getElementById('photo-gallery');
+            const galleryCountPill = document.getElementById('gallery-count-pill');
+            const shuffleBtn = document.getElementById('shuffle-gallery-btn');
             const imageModal = document.getElementById('image-modal');
             const modalImg = document.getElementById('modal-img');
             const modalPrevBtn = document.getElementById('modal-prev');
@@ -803,64 +981,219 @@
             const modalCaption = document.getElementById('modal-caption');
             const closeModalBtn = document.getElementById('close-modal');
 
-            let currentGroup = [];
-            let currentIndex = 0;
-            let currentCaption = "";
+            // Entries in display order (newest first, matching original reverse())
+            const galleryEntries = Object.entries(photographyMap).reverse().map(([key, data], idx) => ({
+                key,
+                images: Array.isArray(data.images) ? data.images : [data.images],
+                caption: data.caption || '',
+                frameNumber: String(idx + 1).padStart(2, '0'),
+            }));
 
-            function openModal(group, idx, caption) {
-                currentGroup = group;
-                currentIndex = idx;
-                currentCaption = caption;
+            if (galleryCountPill) {
+                const totalFrames = galleryEntries.reduce((sum, entry) => sum + entry.images.length, 0);
+                galleryCountPill.textContent = `${galleryEntries.length} stories · ${totalFrames} frames`;
+            }
 
+            // --- SMART PROGRESSIVE IMAGE PIPELINE (NO CDN REQUIRED) ---
+            let photoManifest = {};
+            const loadedUrlCache = new Set();
+
+            function getStem(filename) {
+                return filename.replace(/\.[^/.]+$/, '');
+            }
+
+            // Resolves best local asset for each tier:
+            //   lqip     -> inline data URI from manifest.json (0 requests!) or lqip/<stem>-lqip.jpg
+            //   grid     -> thumbs/<stem>.webp (~50–90 KB) if generated, else original
+            //   lightbox -> display/<stem>.webp (~250–450 KB) if generated, else original
+            function getPhotoSources(filename) {
+                const stem = getStem(filename);
+                const meta = photoManifest[filename] || photoManifest[stem] || null;
+                const original = imageBasePath + filename;
+                return {
+                    lqip: (meta && meta.lqip) ? meta.lqip : `${imageBasePath}lqip/${stem}-lqip.jpg`,
+                    grid: (meta && meta.thumb) ? `${imageBasePath}${meta.thumb}` : original,
+                    lightbox: (meta && meta.display) ? `${imageBasePath}${meta.display}` : original,
+                    original,
+                };
+            }
+
+            // Concurrency-limited priority loader prevents 18 huge JPEGs from choking bandwidth at once
+            function createImageQueue(maxConcurrent = 4) {
+                const queue = [];
+                let active = 0;
+
+                function pump() {
+                    while (active < maxConcurrent && queue.length > 0) {
+                        const job = queue.shift();
+                        active++;
+                        job.run().finally(() => {
+                            active--;
+                            pump();
+                        });
+                    }
+                }
+
+                return {
+                    enqueue(run, priority = 'normal') {
+                        if (priority === 'high') {
+                            queue.unshift({ run });
+                        } else {
+                            queue.push({ run });
+                        }
+                        pump();
+                    }
+                };
+            }
+
+            function loadAndDecode(url, fetchPriority = 'auto') {
+                return new Promise((resolve, reject) => {
+                    const loader = new Image();
+                    loader.decoding = 'async';
+                    if ('fetchPriority' in loader) {
+                        loader.fetchPriority = fetchPriority;
+                    }
+                    loader.onload = () => {
+                        const finish = () => {
+                            loadedUrlCache.add(url);
+                            resolve(url);
+                        };
+                        if (typeof loader.decode === 'function') {
+                            loader.decode().then(finish).catch(finish);
+                        } else {
+                            finish();
+                        }
+                    };
+                    loader.onerror = reject;
+                    loader.src = url;
+                });
+            }
+
+            const galleryQueue = createImageQueue(4);
+            const prefetchedUrls = new Set();
+
+            function prefetchUrl(url) {
+                if (!url || prefetchedUrls.has(url) || loadedUrlCache.has(url)) return;
+                prefetchedUrls.add(url);
+                loadAndDecode(url, 'low').catch(() => {});
+            }
+
+            let activeEntryIndex = 0;
+            let activeSubIndex = 0;
+            let modalRenderToken = 0;
+
+            function openModal(entryIdx, subIdx = 0) {
+                activeEntryIndex = entryIdx;
+                activeSubIndex = subIdx;
                 updateModalContent();
-
-                imageModal.classList.add('open'); // Use CSS class for display/opacity
-                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                imageModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
             }
 
             function closeModal() {
                 imageModal.classList.remove('open');
                 setTimeout(() => {
-                    modalImg.src = ''; // Clear source after fade out
-                    document.body.style.overflow = '';
+                    if (!imageModal.classList.contains('open')) {
+                        modalImg.src = '';
+                        document.body.style.overflow = '';
+                    }
                 }, 300);
             }
 
-            function updateModalContent() {
-                const imgName = currentGroup[currentIndex];
-                modalImg.src = imageBasePath + imgName;
+            function stepModal(delta) {
+                const entry = galleryEntries[activeEntryIndex];
+                if (!entry) return;
 
-                // Show/Hide Navigation if multiple images
-                if (currentGroup.length > 1) {
-                    modalPrevBtn.style.display = 'flex';
-                    modalNextBtn.style.display = 'flex';
-                    modalPreviewBar.style.display = 'flex';
-
-                    // Update Counter only if group > 1
-                    modalCounter.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+                const nextSub = activeSubIndex + delta;
+                if (nextSub >= 0 && nextSub < entry.images.length) {
+                    activeSubIndex = nextSub;
                 } else {
-                    modalPrevBtn.style.display = 'none';
-                    modalNextBtn.style.display = 'none';
-                    modalPreviewBar.style.display = 'none';
-                    modalCounter.textContent = '';
+                    // Seamlessly move to previous/next gallery story
+                    activeEntryIndex = (activeEntryIndex + delta + galleryEntries.length) % galleryEntries.length;
+                    const newEntry = galleryEntries[activeEntryIndex];
+                    activeSubIndex = delta > 0 ? 0 : newEntry.images.length - 1;
                 }
-
-                // Update Caption
-                modalCaption.textContent = currentCaption || ''; // Or per-image caption if we had that data structure support
-
-                // Populate Thumbnails
-                renderThumbnails();
+                updateModalContent();
             }
 
-            function renderThumbnails() {
+            function preloadLightboxNeighbors() {
+                const current = galleryEntries[activeEntryIndex];
+                if (current && current.images.length > 1) {
+                    current.images.forEach((name, i) => {
+                        if (i !== activeSubIndex) {
+                            prefetchUrl(getPhotoSources(name).lightbox);
+                        }
+                    });
+                }
+                const nextEntry = galleryEntries[(activeEntryIndex + 1) % galleryEntries.length];
+                const prevEntry = galleryEntries[(activeEntryIndex - 1 + galleryEntries.length) % galleryEntries.length];
+                if (nextEntry) prefetchUrl(getPhotoSources(nextEntry.images[0]).lightbox);
+                if (prevEntry) prefetchUrl(getPhotoSources(prevEntry.images[prevEntry.images.length - 1]).lightbox);
+            }
+
+            function updateModalContent() {
+                const entry = galleryEntries[activeEntryIndex];
+                if (!entry) return;
+
+                const imgName = entry.images[activeSubIndex];
+                const sources = getPhotoSources(imgName);
+                const token = ++modalRenderToken;
+
+                modalImg.alt = entry.caption || `Photograph No. ${entry.frameNumber}`;
+
+                // Show already-cached grid thumb or LQIP instantly so there is never a blank flash
+                if (loadedUrlCache.has(sources.lightbox)) {
+                    modalImg.src = sources.lightbox;
+                } else if (loadedUrlCache.has(sources.grid)) {
+                    modalImg.src = sources.grid;
+                } else {
+                    modalImg.src = sources.lqip;
+                }
+
+                // Upgrade to full lightbox display resolution in the background
+                if (modalImg.src !== sources.lightbox) {
+                    loadAndDecode(sources.lightbox, 'high')
+                        .then((url) => {
+                            if (token === modalRenderToken && imageModal.classList.contains('open')) {
+                                modalImg.src = url;
+                            }
+                        })
+                        .catch(() => {
+                            if (token === modalRenderToken && sources.lightbox !== sources.original) {
+                                modalImg.src = sources.original;
+                            }
+                        });
+                }
+
+                // Always keep Prev/Next visible so users can browse the whole contact sheet smoothly
+                modalPrevBtn.style.display = 'flex';
+                modalNextBtn.style.display = 'flex';
+
+                if (entry.images.length > 1) {
+                    modalCounter.textContent = `NO. ${entry.frameNumber} · SERIES ${activeSubIndex + 1} / ${entry.images.length}`;
+                    modalPreviewBar.style.display = 'flex';
+                    renderThumbnails(entry);
+                } else {
+                    modalCounter.textContent = `FRAME ${entry.frameNumber} / ${String(galleryEntries.length).padStart(2, '0')}`;
+                    modalPreviewBar.style.display = 'none';
+                    modalPreviewBar.innerHTML = '';
+                }
+
+                modalCaption.textContent = entry.caption || '';
+                preloadLightboxNeighbors();
+            }
+
+            function renderThumbnails(entry) {
                 modalPreviewBar.innerHTML = '';
-                currentGroup.forEach((imgName, i) => {
+                entry.images.forEach((imgName, i) => {
                     const thumb = document.createElement('img');
-                    thumb.src = imageBasePath + imgName;
-                    thumb.className = `modal-thumb ${i === currentIndex ? 'active' : ''}`;
+                    thumb.src = getPhotoSources(imgName).grid;
+                    thumb.decoding = 'async';
+                    thumb.alt = `Series frame ${i + 1}`;
+                    thumb.className = `modal-thumb ${i === activeSubIndex ? 'active' : ''}`;
                     thumb.onclick = (e) => {
                         e.stopPropagation();
-                        currentIndex = i;
+                        activeSubIndex = i;
                         updateModalContent();
                     };
                     modalPreviewBar.appendChild(thumb);
@@ -869,197 +1202,289 @@
 
             modalPrevBtn.onclick = (e) => {
                 e.stopPropagation();
-                currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
-                updateModalContent();
+                stepModal(-1);
             };
 
             modalNextBtn.onclick = (e) => {
                 e.stopPropagation();
-                currentIndex = (currentIndex + 1) % currentGroup.length;
-                updateModalContent();
+                stepModal(1);
             };
 
             closeModalBtn.onclick = closeModal;
 
-            // Click outside image to close
             imageModal.onclick = (e) => {
-                if (e.target === imageModal || e.target.id === 'modal-info-bar') {
+                if (e.target === imageModal || e.target.id === 'image-modal-content' || e.target.id === 'modal-info-bar') {
                     closeModal();
                 }
             };
 
-            if (galleryContainer) {
-                const weightedRandomSize = () => {
-                    const r = Math.random();
-                    if (r < 0.60) return ''; // 60% chance 1x1
-                    if (r < 0.80) return 'col-span-2'; // 20% chance wide
-                    if (r < 0.90) return 'row-span-2'; // 10% chance tall
-                    return 'col-span-2 row-span-2'; // 10% chance big
-                };
+            // Touch swipe support inside lightbox
+            let touchStartX = 0;
+            imageModal.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
 
-                const createGalleryItem = (key, data) => {
-                    // main image filename (first in group)
-                    const mainImg = Array.isArray(data.images) ? data.images[0] : data.images;
-                    const fullPath = imageBasePath + mainImg;
+            imageModal.addEventListener('touchend', (e) => {
+                if (!imageModal.classList.contains('open')) return;
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(dx) > 48) {
+                    stepModal(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
 
-                    const itemDiv = document.createElement('div');
-                    // Add random sizing classes
-                    const sizeClass = weightedRandomSize();
-                    itemDiv.className = `gallery-item ${sizeClass}`;
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!imageModal.classList.contains('open')) return;
+                if (e.key === 'ArrowLeft') {
+                    stepModal(-1);
+                    e.preventDefault();
+                } else if (e.key === 'ArrowRight') {
+                    stepModal(1);
+                    e.preventDefault();
+                } else if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
 
-                    const img = document.createElement('img');
-                    img.alt = data.caption || '';
-                    img.loading = 'lazy';
-                    img.classList.add('lqip');
+            // Curated editorial rhythm patterns (plus random shuffle option!)
+            const curatedRhythm = [
+                'col-span-2 row-span-2', '', 'row-span-2', '', '',
+                'col-span-2', '', '', 'row-span-2', '',
+                'col-span-2', '', '', '', 'col-span-2',
+                'row-span-2', '', ''
+            ];
 
-                    // Ensure the placeholder is visible and reserves layout space
-                    img.style.display = 'block';
-                    img.style.width = '100%';
-                    // img.style.minHeight = '160px'; // No longer needed with grid fixed rows
-                    img.style.backgroundColor = '#ededed';
-                    img.decoding = 'async';
+            const weightedRandomSize = () => {
+                const r = Math.random();
+                if (r < 0.56) return '';
+                if (r < 0.78) return 'col-span-2';
+                if (r < 0.90) return 'row-span-2';
+                return 'col-span-2 row-span-2';
+            };
 
-                    // Inline SVG placeholder (compact, single-line) to show immediately
-                    // while we attempt to load a generated LQIP thumbnail.
-                    const svgPlaceholder = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="100%" height="100%" fill="#ededed"/></svg>');
-                    img.src = svgPlaceholder;
+            const transparentPlaceholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="100%" height="100%" fill="transparent"/></svg>'
+            );
 
-                    // Derive LQIP path: assets/photos/lqip/<basename>-lqip.jpg
-                    const lqipPath = imageBasePath + 'lqip/' + mainImg.replace(/\.[^/.]+$/, '') + '-lqip.jpg';
+            function hydrateGalleryItem(itemDiv, img, mainImg, isAboveFold) {
+                if (itemDiv.dataset.hydrating === '1') return;
+                itemDiv.dataset.hydrating = '1';
 
-                    // Try to load the LQIP thumbnail first. If it exists, show it (still blurred).
+                const sources = getPhotoSources(mainImg);
+
+                // Step 1: Show LQIP blur-up immediately (zero network cost if embedded in manifest.json!)
+                if (sources.lqip.startsWith('data:')) {
+                    if (!img.classList.contains('loaded')) {
+                        img.src = sources.lqip;
+                    }
+                } else {
                     const lq = new Image();
                     lq.decoding = 'async';
                     lq.onload = () => {
-                        img.src = lqipPath;
-                        // keep the .lqip blur until the full-resolution image finishes
+                        if (!img.classList.contains('loaded')) {
+                            img.src = sources.lqip;
+                        }
                     };
-                    lq.onerror = () => {
-                        // no LQIP found — keep the SVG placeholder
-                    };
-                    lq.src = lqipPath;
+                    lq.src = sources.lqip;
+                }
 
-                    // Background-load the full image and swap in when it's ready. Clear the
-                    // temporary minHeight so the real image can size naturally once loaded.
-                    const pre = new Image();
-                    pre.decoding = 'async';
-                    pre.src = fullPath;
-                    pre.onload = () => {
-                        img.src = fullPath;
-                        img.classList.add('loaded');
-                    };
-                    pre.onerror = () => {
-                        // If the full image fails to load, show a visible fallback and remove the hint
-                        img.src = 'https://placehold.co/600x400/FFCCCC/AA3333?text=MISSING+IMAGE';
-                        img.classList.add('loaded');
-                    };
+                // Step 2: Queue grid-sized image (WebP thumb if available, else original) with concurrency limit
+                galleryQueue.enqueue(() => {
+                    return loadAndDecode(sources.grid, isAboveFold ? 'high' : 'auto')
+                        .then((url) => {
+                            img.src = url;
+                            img.classList.add('loaded');
+                            itemDiv.classList.remove('is-loading');
+                        })
+                        .catch(() => {
+                            // Fallback to original if thumb failed for any reason
+                            if (sources.grid !== sources.original) {
+                                return loadAndDecode(sources.original, 'auto')
+                                    .then((url) => {
+                                        img.src = url;
+                                        img.classList.add('loaded');
+                                        itemDiv.classList.remove('is-loading');
+                                    });
+                            }
+                            throw new Error('Image load failed');
+                        })
+                        .catch(() => {
+                            img.src = 'https://placehold.co/600x400/E7C2B0/1A1816?text=Photo+Unavailable';
+                            img.classList.add('loaded');
+                            itemDiv.classList.remove('is-loading');
+                        });
+                }, isAboveFold ? 'high' : 'normal');
+            }
 
-                    // Prefetch on pointerenter as a secondary warm cache mechanism (keeps behavior snappy)
-                    itemDiv.addEventListener('pointerenter', () => {
-                        const warm = new Image();
-                        warm.src = fullPath;
-                    }, { once: true });
+            let galleryObserver = null;
 
-                    if (data.caption) {
+            function buildGallery() {
+                if (!galleryContainer) return;
+                galleryContainer.innerHTML = '';
+
+                if (galleryObserver) galleryObserver.disconnect();
+
+                const supportsObserver = 'IntersectionObserver' in window;
+                if (supportsObserver) {
+                    galleryObserver = new IntersectionObserver((entries, observer) => {
+                        entries.forEach((ioEntry) => {
+                            if (!ioEntry.isIntersecting) return;
+                            const card = ioEntry.target;
+                            observer.unobserve(card);
+                            const img = card.querySelector('img');
+                            const mainImg = card.dataset.mainImg;
+                            if (img && mainImg) {
+                                hydrateGalleryItem(card, img, mainImg, false);
+                            }
+                        });
+                    }, {
+                        rootMargin: '350px 0px',
+                        threshold: 0.01,
+                    });
+                }
+
+                galleryEntries.forEach((entry, idx) => {
+                    const mainImg = entry.images[0];
+                    const isAboveFold = idx < 4;
+
+                    const itemDiv = document.createElement('div');
+                    const sizeClass = curatedRhythm[idx % curatedRhythm.length] || '';
+                    itemDiv.className = `gallery-item is-loading ${sizeClass}`.trim();
+                    itemDiv.dataset.entryIndex = String(idx);
+                    itemDiv.dataset.mainImg = mainImg;
+                    itemDiv.tabIndex = 0;
+                    itemDiv.setAttribute('role', 'button');
+                    itemDiv.setAttribute('aria-label', entry.caption
+                        ? `Open photograph: ${entry.caption}`
+                        : `Open photograph number ${entry.frameNumber}`);
+
+                    const img = document.createElement('img');
+                    img.alt = entry.caption || `Photograph No. ${entry.frameNumber}`;
+                    img.classList.add('lqip');
+                    img.style.display = 'block';
+                    img.style.width = '100%';
+                    img.decoding = 'async';
+                    img.src = transparentPlaceholder;
+
+                    // Warm the full lightbox image when the user hovers/focuses a tile
+                    const warmLightbox = () => {
+                        prefetchUrl(getPhotoSources(mainImg).lightbox);
+                    };
+                    itemDiv.addEventListener('pointerenter', warmLightbox, { once: true });
+                    itemDiv.addEventListener('focus', warmLightbox, { once: true });
+
+                    // Subtle film contact-sheet index badge
+                    const frameBadge = document.createElement('div');
+                    frameBadge.className = 'frame-badge';
+                    frameBadge.textContent = `NO. ${entry.frameNumber}`;
+                    itemDiv.appendChild(frameBadge);
+
+                    if (entry.caption) {
                         const captionDiv = document.createElement('div');
                         captionDiv.className = 'caption';
-                        captionDiv.innerHTML = `<p class="font-medium tracking-wider">${data.caption}</p>`;
+                        captionDiv.innerHTML = `<p class="font-serif-editorial italic text-base tracking-wide">${entry.caption}</p>`;
                         itemDiv.appendChild(captionDiv);
                     }
 
-                    // Add group indicator if more than one image
-                    if (Array.isArray(data.images) && data.images.length > 1) {
+                    if (entry.images.length > 1) {
                         const indicator = document.createElement('div');
                         indicator.className = 'group-indicator';
                         indicator.innerHTML = `
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="3" y1="9" x2="21" y2="9"></line>
-                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="13" height="13" rx="2"></rect>
+                                <path d="M9 20h9a2 2 0 0 0 2-2V9"></path>
                             </svg>
+                            <span>${entry.images.length}</span>
                         `;
                         itemDiv.appendChild(indicator);
                     }
 
                     itemDiv.appendChild(img);
 
-                    // Click opens the modal with the full-resolution image
-                    itemDiv.addEventListener('click', () => {
-                        // ensure the modal shows the high-res variant
-                        openModal(data.images, 0, data.caption);
+                    const openItem = () => openModal(idx, 0);
+                    itemDiv.addEventListener('click', openItem);
+                    itemDiv.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openItem();
+                        }
                     });
 
-                    return itemDiv;
-                };
-                Object.entries(photographyMap).reverse().forEach(([key, data]) => {
-                    galleryContainer.appendChild(createGalleryItem(key, data));
+                    galleryContainer.appendChild(itemDiv);
+
+                    // Prioritize first 4 frames immediately; defer the rest until scrolled near viewport
+                    if (isAboveFold || !supportsObserver) {
+                        hydrateGalleryItem(itemDiv, img, mainImg, isAboveFold);
+                    } else {
+                        galleryObserver.observe(itemDiv);
+                    }
                 });
             }
 
-            // Modal close logic
-
-
-            // --- KEYBOARD NAVIGATION LOGIC ---
-            document.addEventListener('keydown', (e) => {
-                if (imageModal.classList.contains('open') && currentGroup.length > 1) {
-                    if (e.key === 'ArrowLeft') {
-                        currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
-                        updateModalContent();
-                        e.preventDefault();
-                    } else if (e.key === 'ArrowRight') {
-                        currentIndex = (currentIndex + 1) % currentGroup.length;
-                        updateModalContent();
-                        e.preventDefault();
-                    } else if (e.key === 'Escape') {
-                        closeModal();
-                    }
-                } else if (e.key === 'Escape') {
-                    closeModal();
+            // Flicker-free layout shuffle: reassigns masonry spans & order on existing DOM nodes
+            function shuffleGalleryLayout() {
+                if (!galleryContainer) return;
+                const items = Array.from(galleryContainer.children);
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
                 }
-            });
+                items.forEach(item => {
+                    item.classList.remove('col-span-2', 'row-span-2');
+                    const nextSpan = weightedRandomSize();
+                    if (nextSpan) {
+                        nextSpan.split(' ').forEach(cls => item.classList.add(cls));
+                    }
+                    galleryContainer.appendChild(item);
+                });
+            }
 
-            // --- DARK MODE TOGGLE LOGIC ---
+            // Try loading optional local manifest.json (generated by generate_lqip.py) with a fast timeout
+            async function initGallery() {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 350);
+                    const res = await fetch(`${imageBasePath}manifest.json`, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (res.ok) {
+                        photoManifest = await res.json();
+                    }
+                } catch {
+                    // Manifest not generated yet or opened via file:// — fall back cleanly to lqip/ + originals
+                }
+                buildGallery();
+            }
+
+            initGallery();
+
+            if (shuffleBtn) {
+                shuffleBtn.addEventListener('click', () => {
+                    shuffleGalleryLayout();
+                    showToast('Rearranged the contact sheet ✦');
+                });
+            }
+
+            // --- WARM LIGHT / EVENING DARK MODE TOGGLE ---
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
             const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-            // Change the icons inside the button based on previous settings
-            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                themeToggleLightIcon.classList.remove('hidden');
-            } else {
-                themeToggleDarkIcon.classList.remove('hidden');
+            function syncThemeIcons() {
+                const isDark = document.documentElement.classList.contains('dark');
+                themeToggleLightIcon.classList.toggle('hidden', !isDark);
+                themeToggleDarkIcon.classList.toggle('hidden', isDark);
             }
 
-            themeToggleBtn.addEventListener('click', function () {
-                // toggle icons inside button
-                themeToggleDarkIcon.classList.toggle('hidden');
-                themeToggleLightIcon.classList.toggle('hidden');
+            syncThemeIcons();
 
-                // if set via local storage previously
-                if (localStorage.getItem('color-theme')) {
-                    if (localStorage.getItem('color-theme') === 'light') {
-                        document.documentElement.classList.add('dark');
-                        localStorage.setItem('color-theme', 'dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                        localStorage.setItem('color-theme', 'light');
-                    }
-                    // if NOT set via local storage previously
-                } else {
-                    if (document.documentElement.classList.contains('dark')) {
-                        document.documentElement.classList.remove('dark');
-                        localStorage.setItem('color-theme', 'light');
-                    } else {
-                        document.documentElement.classList.add('dark');
-                        localStorage.setItem('color-theme', 'dark');
-                    }
-                }
+            themeToggleBtn.addEventListener('click', () => {
+                const nowDark = !document.documentElement.classList.contains('dark');
+                document.documentElement.classList.toggle('dark', nowDark);
+                localStorage.setItem('color-theme', nowDark ? 'dark' : 'light');
+                syncThemeIcons();
             });
         });
     </script>
-
-    <!-- Font Awesome Icons (if needed) -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 
 </html>
