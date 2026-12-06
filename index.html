@@ -172,8 +172,114 @@
              01 / PHOTOGRAPHY SECTION
              ================================================================ -->
         <section id="photography" class="content-section active">
-            <!-- Whimsical Editorial Intro Banner -->
-            <div class="gallery-intro-banner">
+            <!-- Whimsical Editorial Intro Banner (Card 1) -->
+            <div class="gallery-intro-banner" id="home-card-1">
+                <div class="banner-glow" aria-hidden="true"></div>
+
+                <!-- Walking Pixel Cat perched along the top edge of Card 1 -->
+                <button id="pixel-cat" type="button" class="pixel-cat-btn"
+                    aria-label="Pet the little pixel cat walking on the card" title="Click to pet the pixel cat!">
+                    <span id="pixel-cat-bubble" class="pixel-cat-bubble" aria-hidden="true">mew!</span>
+                    <svg class="pixel-cat-sprite" viewBox="0 0 18 12" shape-rendering="crispEdges"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- WALKING TUXEDO BODY (shared across frames A & B) -->
+                        <g id="pcat-walk-body">
+                            <!-- Ears -->
+                            <rect x="10" y="0" width="1" height="2" fill="#232120" />
+                            <rect x="11" y="1" width="1" height="1" fill="#E5989B" />
+                            <rect x="15" y="0" width="1" height="2" fill="#232120" />
+                            <rect x="14" y="1" width="1" height="1" fill="#E5989B" />
+                            <!-- Head (classic black tuxedo mask + white muzzle) -->
+                            <rect x="10" y="2" width="6" height="1" fill="#232120" />
+                            <rect x="12" y="2" width="2" height="1" fill="#363331" />
+                            <rect x="10" y="3" width="7" height="1" fill="#232120" />
+                            <rect x="11" y="3" width="1" height="1" fill="#E8B84B" />
+                            <rect x="14" y="3" width="1" height="1" fill="#E8B84B" />
+                            <rect x="10" y="4" width="7" height="1" fill="#232120" />
+                            <rect x="11" y="4" width="5" height="1" fill="#FAF7F2" />
+                            <rect x="13" y="4" width="1" height="1" fill="#E5989B" />
+                            <!-- Sleek black tuxedo torso + white bib & belly -->
+                            <rect x="3" y="5" width="12" height="1" fill="#232120" />
+                            <rect x="5" y="5" width="3" height="1" fill="#363331" />
+                            <rect x="11" y="5" width="3" height="1" fill="#FAF7F2" />
+                            <rect x="3" y="6" width="11" height="1" fill="#232120" />
+                            <rect x="4" y="6" width="2" height="1" fill="#363331" />
+                            <rect x="11" y="6" width="3" height="1" fill="#FAF7F2" />
+                            <rect x="3" y="7" width="11" height="1" fill="#232120" />
+                            <rect x="6" y="7" width="7" height="1" fill="#FAF7F2" />
+                            <rect x="4" y="8" width="9" height="1" fill="#232120" />
+                            <rect x="6" y="8" width="6" height="1" fill="#FAF7F2" />
+                        </g>
+
+                        <!-- WALK FRAME A (Tail up + white mittens stride A) -->
+                        <g id="pcat-walk-a">
+                            <rect x="1" y="2" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="1" y="3" width="2" height="1" fill="#232120" />
+                            <rect x="2" y="4" width="1" height="1" fill="#232120" />
+                            <rect x="2" y="5" width="1" height="1" fill="#363331" />
+                            <!-- Legs A -->
+                            <rect x="4" y="9" width="1" height="2" fill="#232120" />
+                            <rect x="4" y="11" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="6" y="9" width="1" height="1" fill="#363331" />
+                            <rect x="7" y="10" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="10" y="9" width="1" height="1" fill="#363331" />
+                            <rect x="9" y="10" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="12" y="9" width="1" height="1" fill="#232120" />
+                            <rect x="13" y="10" width="1" height="1" fill="#232120" />
+                            <rect x="13" y="11" width="1" height="1" fill="#FAF7F2" />
+                        </g>
+
+                        <!-- WALK FRAME B (Tail swayed + white mittens stride B) -->
+                        <g id="pcat-walk-b" style="display:none;">
+                            <rect x="0" y="3" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="1" y="3" width="1" height="2" fill="#232120" />
+                            <rect x="2" y="4" width="1" height="1" fill="#232120" />
+                            <rect x="2" y="5" width="1" height="1" fill="#363331" />
+                            <!-- Legs B -->
+                            <rect x="4" y="9" width="1" height="1" fill="#363331" />
+                            <rect x="3" y="10" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="6" y="9" width="1" height="2" fill="#232120" />
+                            <rect x="6" y="11" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="11" y="9" width="1" height="2" fill="#232120" />
+                            <rect x="11" y="11" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="13" y="9" width="1" height="1" fill="#363331" />
+                            <rect x="14" y="10" width="1" height="1" fill="#FAF7F2" />
+                        </g>
+
+                        <!-- SITTING TUXEDO FRAME (Dapper bib & neat white paws) -->
+                        <g id="pcat-sit" style="display:none;">
+                            <!-- Ears -->
+                            <rect x="9" y="1" width="1" height="2" fill="#232120" />
+                            <rect x="10" y="2" width="1" height="1" fill="#E5989B" />
+                            <rect x="14" y="1" width="1" height="2" fill="#232120" />
+                            <rect x="13" y="2" width="1" height="1" fill="#E5989B" />
+                            <!-- Head -->
+                            <rect x="9" y="3" width="6" height="1" fill="#232120" />
+                            <rect x="11" y="3" width="2" height="1" fill="#363331" />
+                            <rect x="9" y="4" width="6" height="1" fill="#232120" />
+                            <rect id="pcat-sit-eye-l" x="10" y="4" width="1" height="1" fill="#E8B84B" />
+                            <rect id="pcat-sit-eye-r" x="13" y="4" width="1" height="1" fill="#E8B84B" />
+                            <rect x="9" y="5" width="6" height="1" fill="#232120" />
+                            <rect x="10" y="5" width="4" height="1" fill="#FAF7F2" />
+                            <rect x="12" y="5" width="1" height="1" fill="#E5989B" />
+                            <!-- Sitting tuxedo body + crisp white bib -->
+                            <rect x="7" y="6" width="7" height="1" fill="#232120" />
+                            <rect x="10" y="6" width="3" height="4" fill="#FAF7F2" />
+                            <rect x="6" y="7" width="8" height="4" fill="#232120" />
+                            <rect x="7" y="7" width="2" height="2" fill="#363331" />
+                            <rect x="10" y="7" width="3" height="3" fill="#FAF7F2" />
+                            <rect x="11" y="10" width="2" height="1" fill="#FAF7F2" />
+                            <!-- Curled tail with white tip & neat white mittens -->
+                            <rect x="2" y="10" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="3" y="10" width="1" height="1" fill="#232120" />
+                            <rect x="3" y="11" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="4" y="11" width="10" height="1" fill="#232120" />
+                            <rect x="7" y="11" width="1" height="1" fill="#FAF7F2" />
+                            <rect x="10" y="11" width="2" height="1" fill="#FAF7F2" />
+                            <rect x="13" y="11" width="2" height="1" fill="#FAF7F2" />
+                        </g>
+                    </svg>
+                </button>
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
                     <div class="max-w-xl">
                         <div class="editorial-eyebrow mb-2.5">
@@ -196,12 +302,12 @@
                                 <span>Shuffle layout</span>
                             </button>
 
-                            <!-- Fujifilm-inspired Contact Sheet / Film Look Dial -->
+                            <!-- Fujifilm-inspired Polaroid / Film Look Dial -->
                             <div class="film-dial" role="group" aria-label="Contact sheet film look">
-                                <button type="button" class="film-dial-btn active" data-film="gallery">Gallery</button>
-                                <button type="button" class="film-dial-btn" data-film="matted">Matted</button>
-                                <button type="button" class="film-dial-btn" data-film="acros">Acros</button>
+                                <button type="button" class="film-dial-btn active" data-film="polaroid">Polaroid</button>
                                 <button type="button" class="film-dial-btn" data-film="warm">Warm Film</button>
+                                <button type="button" class="film-dial-btn" data-film="acros">Acros</button>
+                                <button type="button" class="film-dial-btn" data-film="frameless">Frameless</button>
                             </div>
 
                             <span id="gallery-count-pill"
@@ -304,7 +410,7 @@
 
                         <!-- Quick Contact & Profile Pills -->
                         <div class="mt-5 flex flex-wrap gap-2.5">
-                            <a href="https://drive.google.com/file/d/1LDYGUcUivL8Wf0RyTPZyaFcvbzKt859y/view?usp=drive_link"
+                            <a href="https://docs.google.com/document/d/1hojUUF9LeesrVktU6Hb9B9GOktxL6dBI/edit?usp=sharing&ouid=111635260610622845911&rtpof=true&sd=true"
                                 target="_blank" rel="noopener" class="pill-btn pill-btn-primary">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -313,7 +419,7 @@
                                     <line x1="16" y1="13" x2="8" y2="13" />
                                     <line x1="16" y1="17" x2="8" y2="17" />
                                 </svg>
-                                <span>Resume PDF</span>
+                                <span>Resume</span>
                             </a>
                             <a href="https://github.com/textured" target="_blank" rel="noopener" class="pill-btn">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1660,7 +1766,10 @@
                         itemDiv.appendChild(indicator);
                     }
 
-                    itemDiv.appendChild(img);
+                    const photoWindow = document.createElement('div');
+                    photoWindow.className = 'photo-frame-window';
+                    photoWindow.appendChild(img);
+                    itemDiv.appendChild(photoWindow);
 
                     const openItem = () => openModal(idx, 0);
                     itemDiv.addEventListener('click', openItem);
@@ -1725,6 +1834,147 @@
                 });
             }
 
+            // --- WALKING PIXEL CAT ON CARD 1 ---
+            const homeCard1 = document.getElementById('home-card-1');
+            const pixelCatBtn = document.getElementById('pixel-cat');
+            const pixelCatBubble = document.getElementById('pixel-cat-bubble');
+            const walkBodyEl = document.getElementById('pcat-walk-body');
+            const walkAEl = document.getElementById('pcat-walk-a');
+            const walkBEl = document.getElementById('pcat-walk-b');
+            const sitEl = document.getElementById('pcat-sit');
+            const sitEyeL = document.getElementById('pcat-sit-eye-l');
+            const sitEyeR = document.getElementById('pcat-sit-eye-r');
+
+            if (homeCard1 && pixelCatBtn && walkBodyEl && walkAEl && walkBEl && sitEl) {
+                const catNotes = ['mew!', 'purr~', 'hi there ♥', 'nice lens!', '(=^･ω･^=)', '✦'];
+
+                let catX = 28;
+                let catDir = 1; // 1 = right, -1 = left
+                let catState = 'walk';
+                let stateEndsAt = performance.now() + 5200;
+                let lastTick = performance.now();
+                let frameAccum = 0;
+                let walkFrameToggle = false;
+                let blinkUntil = 0;
+                let nextBlinkAt = performance.now() + 2600;
+                let bubbleTimer = null;
+
+                function showCatPose(pose) {
+                    const sitting = pose === 'sit';
+                    walkBodyEl.style.display = sitting ? 'none' : '';
+                    walkAEl.style.display = (!sitting && !walkFrameToggle) ? '' : 'none';
+                    walkBEl.style.display = (!sitting && walkFrameToggle) ? '' : 'none';
+                    sitEl.style.display = sitting ? '' : 'none';
+                }
+
+                function getBounds() {
+                    const cardW = homeCard1.clientWidth || 640;
+                    const minX = 26;
+                    const maxX = Math.max(minX + 10, cardW - 82);
+                    return { minX, maxX };
+                }
+
+                function applyCatTransform() {
+                    pixelCatBtn.style.left = `${catX.toFixed(1)}px`;
+                    pixelCatBtn.classList.toggle('facing-left', catDir < 0);
+                    const cardW = homeCard1.clientWidth || 640;
+                    const putBubbleLeft = (catX > cardW - 180) || (catDir < 0 && catX > 130);
+                    pixelCatBtn.classList.toggle('bubble-left', putBubbleLeft);
+                }
+
+                function showCatBubble(text) {
+                    if (!pixelCatBubble) return;
+                    pixelCatBubble.textContent = text;
+                    pixelCatBubble.classList.add('show');
+                    clearTimeout(bubbleTimer);
+                    bubbleTimer = setTimeout(() => {
+                        pixelCatBubble.classList.remove('show');
+                    }, 1700);
+                }
+
+                pixelCatBtn.addEventListener('click', () => {
+                    // Happy hop + pause to sit + cute speech bubble!
+                    catState = 'sit';
+                    stateEndsAt = performance.now() + 2600;
+                    showCatPose('sit');
+
+                    pixelCatBtn.classList.remove('hopping');
+                    void pixelCatBtn.getBoundingClientRect();
+                    pixelCatBtn.classList.add('hopping');
+                    setTimeout(() => pixelCatBtn.classList.remove('hopping'), 460);
+
+                    const note = catNotes[Math.floor(Math.random() * catNotes.length)];
+                    showCatBubble(note);
+                });
+
+                function animatePixelCat(now) {
+                    const dt = Math.max(0, Math.min(0.08, (now - lastTick) / 1000));
+                    lastTick = now;
+
+                    // Only advance physics while Photography tab is visible
+                    const photoSec = document.getElementById('photography');
+                    const isVisible = photoSec && photoSec.classList.contains('active');
+
+                    if (isVisible) {
+                        const { minX, maxX } = getBounds();
+                        if (catX > maxX) catX = maxX;
+                        if (catX < minX) catX = minX;
+
+                        if (now >= stateEndsAt) {
+                            if (catState === 'walk') {
+                                catState = 'sit';
+                                stateEndsAt = now + 2200 + Math.random() * 2000;
+                                showCatPose('sit');
+                            } else {
+                                catState = 'walk';
+                                if (Math.random() < 0.45) catDir *= -1;
+                                stateEndsAt = now + 4200 + Math.random() * 4000;
+                                showCatPose('walk');
+                            }
+                        }
+
+                        if (catState === 'walk') {
+                            const speed = 44; // cozy stroll px/sec
+                            catX += catDir * speed * dt;
+                            if (catX >= maxX) {
+                                catX = maxX;
+                                catDir = -1;
+                            } else if (catX <= minX) {
+                                catX = minX;
+                                catDir = 1;
+                            }
+
+                            frameAccum += dt;
+                            if (frameAccum >= 0.2) {
+                                frameAccum = 0;
+                                walkFrameToggle = !walkFrameToggle;
+                                showCatPose('walk');
+                            }
+                        } else {
+                            // Cozy occasional eye blink while sitting
+                            if (now >= nextBlinkAt) {
+                                blinkUntil = now + 170;
+                                nextBlinkAt = now + 2400 + Math.random() * 2500;
+                            }
+                            const blinking = now < blinkUntil;
+                            if (sitEyeL && sitEyeR) {
+                                const eyeColor = blinking ? '#232120' : '#E8B84B';
+                                sitEyeL.setAttribute('fill', eyeColor);
+                                sitEyeR.setAttribute('fill', eyeColor);
+                            }
+                        }
+
+                        applyCatTransform();
+                    }
+
+                    requestAnimationFrame(animatePixelCat);
+                }
+
+                showCatPose(catState);
+                applyCatTransform();
+                requestAnimationFrame(animatePixelCat);
+            }
+
             // --- WARM LIGHT / EVENING DARK MODE TOGGLE ---
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
@@ -1747,14 +1997,14 @@
             syncThemeIcons();
             themeToggleBtn.addEventListener('click', toggleTheme);
 
-            // --- FEATURE #5: FUJIFILM CONTACT-SHEET / FILM DIAL ---
+            // --- FEATURE #5: FUJIFILM POLAROID / FILM DIAL ---
             const filmDialBtns = document.querySelectorAll('.film-dial-btn');
-            const filmClasses = ['film-matted', 'film-acros', 'film-warm'];
+            const filmClasses = ['film-frameless', 'film-acros', 'film-warm'];
             const filmLabels = {
-                gallery: 'Gallery View',
-                matted: 'Archival Matted Contact Sheet',
-                acros: 'Fujifilm Acros Monochrome',
-                warm: 'Classic Warm Film',
+                polaroid: 'Polaroid Prints',
+                warm: 'Polaroid · Classic Warm Film',
+                acros: 'Polaroid · Fujifilm Acros B&W',
+                frameless: 'Frameless Gallery',
             };
 
             function setFilmMode(mode, announce = false) {
@@ -1762,8 +2012,8 @@
                 galleryContainer.classList.remove(...filmClasses);
                 imageModal.classList.remove('film-acros', 'film-warm');
 
-                if (mode === 'matted') {
-                    galleryContainer.classList.add('film-matted');
+                if (mode === 'frameless') {
+                    galleryContainer.classList.add('film-frameless');
                 } else if (mode === 'acros') {
                     galleryContainer.classList.add('film-acros');
                     imageModal.classList.add('film-acros');
@@ -1954,10 +2204,10 @@
                 },
                 {
                     group: 'Recruiter Quick Actions',
-                    title: 'Open Resume PDF',
-                    hint: 'External ↗',
-                    keywords: 'cv pdf download experience',
-                    run: () => window.open('https://drive.google.com/file/d/1LDYGUcUivL8Wf0RyTPZyaFcvbzKt859y/view?usp=drive_link', '_blank', 'noopener'),
+                    title: 'Open Resume',
+                    hint: 'Google Doc ↗',
+                    keywords: 'cv pdf doc download experience',
+                    run: () => window.open('https://docs.google.com/document/d/1hojUUF9LeesrVktU6Hb9B9GOktxL6dBI/edit?usp=sharing&ouid=111635260610622845911&rtpof=true&sd=true', '_blank', 'noopener'),
                 },
                 {
                     group: 'Recruiter Quick Actions',
@@ -2007,18 +2257,18 @@
                 },
                 {
                     group: 'Studio & Whimsy',
-                    title: 'Film Look: Archival Matted Frames',
-                    hint: 'Fujifilm Dial',
-                    keywords: 'border matte contact sheet',
+                    title: 'Film Look: Polaroid Prints (Default)',
+                    hint: 'Film Dial',
+                    keywords: 'polaroid instant border print frame default',
                     run: () => {
                         activateSection('photography');
-                        setFilmMode('matted', true);
+                        setFilmMode('polaroid', true);
                     },
                 },
                 {
                     group: 'Studio & Whimsy',
                     title: 'Film Look: Fujifilm Acros (Monochrome)',
-                    hint: 'Fujifilm Dial',
+                    hint: 'Film Dial',
                     keywords: 'black white bw grayscale film',
                     run: () => {
                         activateSection('photography');
@@ -2028,7 +2278,7 @@
                 {
                     group: 'Studio & Whimsy',
                     title: 'Film Look: Classic Warm Film',
-                    hint: 'Fujifilm Dial',
+                    hint: 'Film Dial',
                     keywords: 'kodak classic chrome sepia nostalgic',
                     run: () => {
                         activateSection('photography');
@@ -2037,12 +2287,25 @@
                 },
                 {
                     group: 'Studio & Whimsy',
-                    title: 'Film Look: Reset to Clean Gallery',
-                    hint: 'Fujifilm Dial',
-                    keywords: 'default normal color reset',
+                    title: 'Film Look: Frameless Edge-to-Edge Gallery',
+                    hint: 'Film Dial',
+                    keywords: 'clean full bleed no border minimal',
                     run: () => {
                         activateSection('photography');
-                        setFilmMode('gallery', true);
+                        setFilmMode('frameless', true);
+                    },
+                },
+                {
+                    group: 'Studio & Whimsy',
+                    title: 'Say Hi to the Walking Pixel Cat',
+                    hint: 'Home Card 1 ♥',
+                    keywords: 'pixel cat pet kitty walk banner',
+                    run: () => {
+                        activateSection('photography');
+                        setTimeout(() => {
+                            const pcat = document.getElementById('pixel-cat');
+                            if (pcat) pcat.click();
+                        }, 180);
                     },
                 },
                 {
