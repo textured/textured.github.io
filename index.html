@@ -1253,8 +1253,21 @@
                 date: 'August 2026',
                 summary: 'Summer streets, skyline light, and city walks across New York.',
                 cover: '',
+                illustration: 'skyline',
                 lightroomUrl: 'https://adobe.ly/4C21mjb',
                 lightroomEmbedUrl: 'https://lightroom.adobe.com/embed/shares/251d956d82b94d5b9ae2c8f672d29a00/slideshow?background_color=%232D2D2D&color=%23999999',
+                photos: [],
+            },
+            {
+                id: 'hawaii',
+                title: 'Hawaii',
+                location: 'Hawaii',
+                date: 'Island Escape',
+                summary: 'Volcanic coastlines, warm trade winds, and golden Pacific light.',
+                cover: '',
+                illustration: 'island',
+                lightroomUrl: 'https://lightroom.adobe.com/shares/371a41f6a7e04525a961f5b336fd2b31',
+                lightroomEmbedUrl: 'https://lightroom.adobe.com/embed/shares/371a41f6a7e04525a961f5b336fd2b31/slideshow?background_color=%232D2D2D&color=%23999999',
                 photos: [],
             },
             {
@@ -2097,13 +2110,23 @@
                     if (stackFiles.length === 0) {
                         const backLayer = document.createElement('div');
                         backLayer.className = 'polaroid-stack-layer back-1';
-                        backLayer.innerHTML = `<div class="w-full h-full rounded-sm" style="background-color: var(--swatch-sky);"></div>`;
+                        backLayer.innerHTML = `<div class="w-full h-full rounded-sm" style="background-color: ${album.illustration === 'island' ? 'var(--swatch-ochre)' : 'var(--swatch-sky)'};"></div>`;
                         stackWrap.appendChild(backLayer);
 
-                        const fallbackCard = document.createElement('div');
-                        fallbackCard.className = 'polaroid-stack-layer front';
-                        fallbackCard.innerHTML = `
-                            <div class="w-full h-full rounded-sm flex flex-col items-center justify-center gap-2 px-3 text-center" style="background-color: var(--swatch-terracotta);">
+                        const coverBg = album.illustration === 'island' ? 'var(--swatch-sage)' : 'var(--swatch-terracotta)';
+                        const coverArtwork = album.illustration === 'island'
+                            ? `
+                                <!-- Hand-drawn Hawaii volcanic peaks, palm tree & ocean waves -->
+                                <svg width="100" height="68" viewBox="0 0 100 68" fill="none" aria-hidden="true">
+                                    <circle cx="75" cy="18" r="10" fill="var(--swatch-ochre)" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M8 48 L30 22 L46 38 L62 18 L86 48 Z" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M22 52 C22 40, 26 32, 30 26" class="ink-stroke" stroke-width="1.8"/>
+                                    <path d="M30 26 C22 22, 16 25, 14 29 M30 26 C26 19, 32 16, 39 20 M30 26 C36 24, 41 28, 41 32" class="ink-stroke" stroke-width="1.5"/>
+                                    <path d="M6 54 Q 18 49, 30 54 T 54 54 T 78 54 T 94 54" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M12 61 Q 24 57, 36 61 T 60 61 T 86 61" class="ink-stroke" stroke-width="1.4" opacity="0.7"/>
+                                </svg>
+                            `
+                            : `
                                 <!-- Hand-drawn city skyline & warm sun Polaroid illustration -->
                                 <svg width="96" height="68" viewBox="0 0 96 68" fill="none" aria-hidden="true">
                                     <circle cx="72" cy="18" r="10" fill="var(--swatch-ochre)" class="ink-stroke" stroke-width="1.6"/>
@@ -2115,6 +2138,13 @@
                                     <rect x="68" y="38" width="14" height="20" rx="1.5" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
                                     <path d="M18 40 h6 M18 46 h6 M36 28 h6 M36 34 h6 M36 40 h6 M55 36 h5 M55 42 h5" class="ink-stroke" stroke-width="1.3"/>
                                 </svg>
+                            `;
+
+                        const fallbackCard = document.createElement('div');
+                        fallbackCard.className = 'polaroid-stack-layer front';
+                        fallbackCard.innerHTML = `
+                            <div class="w-full h-full rounded-sm flex flex-col items-center justify-center gap-2 px-3 text-center" style="background-color: ${coverBg};">
+                                ${coverArtwork}
                                 <span class="font-mono-label text-[10px] uppercase tracking-wider text-[var(--ink-primary)]">Lightroom Gallery ↗</span>
                             </div>
                             <div class="polaroid-stack-chin"><span>${album.location.split(',')[0]}</span><span>${album.date}</span></div>
