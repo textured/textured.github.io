@@ -22,8 +22,11 @@
         }
     </script>
 
-    <!-- Prevent theme flash on load -->
+    <!-- Prevent theme flash & anchor scroll jump on load -->
     <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
         if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         } else {
@@ -1339,7 +1342,20 @@
             const sections = document.querySelectorAll('.content-section');
             const validTargets = new Set(Array.from(sections).map(s => s.id));
 
-            function activateSection(targetId, updateHash = true) {
+            function setCleanHash(hashStr) {
+                try {
+                    const base = window.location.pathname + window.location.search;
+                    const nextUrl = hashStr ? `${base}#${hashStr}` : base;
+                    const targetHash = hashStr ? `#${hashStr}` : '';
+                    if (window.location.hash !== targetHash) {
+                        history.replaceState(null, '', nextUrl);
+                    }
+                } catch {
+                    // Ignore replaceState restrictions on file://
+                }
+            }
+
+            function activateSection(targetId, updateHash = true, smoothScroll = true) {
                 if (!validTargets.has(targetId)) targetId = 'photography';
 
                 navLinks.forEach(l => {
@@ -1350,11 +1366,11 @@
                     sec.classList.toggle('active', sec.id === targetId);
                 });
 
-                if (updateHash && window.location.hash !== `#${targetId}`) {
-                    history.replaceState(null, '', `#${targetId}`);
+                if (updateHash) {
+                    setCleanHash(targetId === 'photography' ? '' : targetId);
                 }
 
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: smoothScroll ? 'smooth' : 'auto' });
             }
 
             navLinks.forEach(link => {
@@ -1393,13 +1409,17 @@
                 }
             });
 
-            // Initialize section from URL hash if present
+            // Initialize section from URL hash if present (without smooth-scroll jump)
             const initialHash = window.location.hash.replace('#', '');
             if (initialHash.startsWith('album/')) {
-                activateSection('photography', false);
+                activateSection('photography', false, false);
             } else if (validTargets.has(initialHash)) {
-                activateSection(initialHash, false);
+                activateSection(initialHash, false, false);
             }
+            window.scrollTo(0, 0);
+            window.addEventListener('load', () => {
+                window.scrollTo(0, 0);
+            }, { once: true });
 
             // --- BACK TO TOP ---
             const backToTopBtn = document.getElementById('back-to-top-btn');
@@ -2196,8 +2216,8 @@
                 if (lightroomExternalCard) lightroomExternalCard.classList.add('hidden');
                 updateCountPill();
 
-                if (updateHash && window.location.hash !== '#photography') {
-                    history.replaceState(null, '', '#photography');
+                if (updateHash) {
+                    setCleanHash('');
                 }
             }
 
@@ -2214,8 +2234,8 @@
                 buildGallery();
                 updateCountPill();
 
-                if (updateHash && window.location.hash !== '#photography') {
-                    history.replaceState(null, '', '#photography');
+                if (updateHash) {
+                    setCleanHash('');
                 }
             }
 
