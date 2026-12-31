@@ -1365,22 +1365,181 @@ body::before {
     box-shadow: var(--shadow-soft);
 }
 
+/* 35mm Animated Filmstrip Shell for Adobe Lightroom Slideshows */
 .lightroom-embed-shell {
-    background-color: var(--bg-surface);
-    border: 1.5px solid var(--border-strong);
-    border-radius: 18px;
-    padding: 0.75rem;
-    box-shadow: var(--shadow-soft);
+    background: linear-gradient(180deg, #211E1B 0%, #171513 50%, #1E1B18 100%);
+    border: 1.5px solid rgba(242, 237, 228, 0.14);
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(20, 18, 16, 0.24),
+                0 2px 6px rgba(20, 18, 16, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
     margin-bottom: 1.75rem;
+    position: relative;
+}
+
+.dark .lightroom-embed-shell {
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Top & Bottom Amber Film Stock Markings Marquee */
+.filmstrip-markings {
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.34rem 0 0.22rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    user-select: none;
+}
+
+.filmstrip-markings.bottom {
+    padding: 0.22rem 0 0.34rem;
+    border-bottom: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.filmstrip-markings-track {
+    display: inline-flex;
+    width: max-content;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(235, 178, 92, 0.78);
+    text-shadow: 0 0 8px rgba(235, 178, 92, 0.18);
+    animation: filmMarqueeScroll 26s linear infinite;
+}
+
+.filmstrip-markings-track span {
+    padding-right: 2.5rem;
+}
+
+/* Repeating 35mm Sprocket Perforation Track */
+.filmstrip-sprockets {
+    height: 24px;
+    width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Crect x='9' y='4' width='18' height='16' rx='3.5' fill='%23F5F1E8' fill-opacity='0.88' stroke='%230F0E0D' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 36px 24px;
+    background-position: 0 0;
+    animation: filmSprocketRoll 1.9s linear infinite;
+    opacity: 0.92;
+}
+
+.dark .filmstrip-sprockets {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Crect x='9' y='4' width='18' height='16' rx='3.5' fill='%23171614' stroke='%233D3833' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+@keyframes filmSprocketRoll {
+    from { background-position: 0 0; }
+    to   { background-position: -36px 0; }
+}
+
+@keyframes filmMarqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Film Gate Frame Stage (gives adjacent-frame edge rails around the slideshow) */
+.filmstrip-gate {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    gap: 10px;
+    padding: 10px 0;
+    align-items: stretch;
+    background-color: #151311;
+}
+
+.filmstrip-neighbor-frame {
+    background: linear-gradient(135deg, #272420 0%, #1E1C19 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.filmstrip-neighbor-frame.left {
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+}
+
+.filmstrip-neighbor-frame.right {
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+}
+
+.filmstrip-neighbor-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 14px,
+        rgba(235, 178, 92, 0.04) 14px,
+        rgba(235, 178, 92, 0.04) 15px
+    );
+}
+
+.filmstrip-active-frame {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1.5px solid rgba(235, 178, 92, 0.32);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(0, 0, 0, 0.45);
+    background-color: #2D2D2D;
 }
 
 .lightroom-embed-frame {
     width: 100%;
-    height: min(74vh, 680px);
+    height: min(68vh, 620px);
     border: 0;
-    border-radius: 12px;
-    background-color: var(--bg-tinted);
+    background-color: #2D2D2D;
     display: block;
+}
+
+/* Bottom Projector Status & Pause/Play Bar */
+.filmstrip-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.55rem 1rem;
+    background-color: #131110;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(242, 237, 228, 0.7);
+}
+
+.film-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #E38464;
+    box-shadow: 0 0 8px rgba(227, 132, 100, 0.7);
+    display: inline-block;
+    animation: filmDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes filmDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@media (max-width: 640px) {
+    .filmstrip-gate {
+        grid-template-columns: 10px minmax(0, 1fr) 10px;
+        gap: 6px;
+        padding: 8px 0;
+    }
+
+    .lightroom-embed-frame {
+        height: min(56vh, 440px);
+    }
 }
 
 @media (max-width: 768px) {
@@ -1828,11 +1987,11 @@ body::before {
     }
 }
 
-/* Respect Reduced Motion (while keeping explicit interactive pixel cat pet playful) */
+/* Respect Reduced Motion (while keeping explicit interactive pixel cat & 35mm filmstrip playful) */
 @media (prefers-reduced-motion: reduce) {
-    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble),
-    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble)::before,
-    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble)::after {
+    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble):not(.filmstrip-sprockets):not(.filmstrip-markings-track):not(.film-live-dot),
+    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble):not(.filmstrip-sprockets):not(.filmstrip-markings-track):not(.film-live-dot)::before,
+    *:not(.pixel-cat-sprite):not(.pixel-cat-bubble):not(.filmstrip-sprockets):not(.filmstrip-markings-track):not(.film-live-dot)::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;

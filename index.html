@@ -442,10 +442,48 @@
                     </div>
                 </div>
 
-                <!-- Optional Embedded Adobe Lightroom Shared Album -->
+                <!-- 35mm Animated Filmstrip Shell for Adobe Lightroom Slideshows -->
                 <div id="lightroom-embed-container" class="hidden lightroom-embed-shell">
-                    <iframe id="lightroom-embed-frame" class="lightroom-embed-frame" src=""
-                        title="Adobe Lightroom Shared Album" allowfullscreen loading="lazy"></iframe>
+                    <!-- Top Film Stock Edge Markings -->
+                    <div class="filmstrip-markings" aria-hidden="true">
+                        <div class="filmstrip-markings-track">
+                            <span id="filmstrip-top-text-a">▸ 35MM TRAVEL ROLL &nbsp;·&nbsp; FUJI 400 &nbsp;·&nbsp; DANIEL PHAN &nbsp;▸&nbsp; 01A &nbsp;▸&nbsp; 02A &nbsp;▸&nbsp; 03A &nbsp;▸&nbsp; 04A &nbsp;▸&nbsp; 05A</span>
+                            <span id="filmstrip-top-text-b">▸ 35MM TRAVEL ROLL &nbsp;·&nbsp; FUJI 400 &nbsp;·&nbsp; DANIEL PHAN &nbsp;▸&nbsp; 01A &nbsp;▸&nbsp; 02A &nbsp;▸&nbsp; 03A &nbsp;▸&nbsp; 04A &nbsp;▸&nbsp; 05A</span>
+                        </div>
+                    </div>
+
+                    <!-- Top Moving Sprocket Holes -->
+                    <div class="filmstrip-sprockets" aria-hidden="true"></div>
+
+                    <!-- Film Gate Center Stage -->
+                    <div class="filmstrip-gate">
+                        <div class="filmstrip-neighbor-frame left" aria-hidden="true"></div>
+                        <div class="filmstrip-active-frame">
+                            <iframe id="lightroom-embed-frame" class="lightroom-embed-frame" src=""
+                                title="Adobe Lightroom Shared Album" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="filmstrip-neighbor-frame right" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Bottom Moving Sprocket Holes -->
+                    <div class="filmstrip-sprockets" aria-hidden="true"></div>
+
+                    <!-- Bottom Exposure Numbers -->
+                    <div class="filmstrip-markings bottom" aria-hidden="true">
+                        <div class="filmstrip-markings-track" style="animation-duration: 30s;">
+                            <span>11 &nbsp;&nbsp;▸&nbsp;&nbsp; 11A &nbsp;&nbsp;·&nbsp;&nbsp; 12 &nbsp;&nbsp;▸&nbsp;&nbsp; 12A &nbsp;&nbsp;·&nbsp;&nbsp; 13 &nbsp;&nbsp;▸&nbsp;&nbsp; 13A &nbsp;&nbsp;·&nbsp;&nbsp; 14 &nbsp;&nbsp;▸&nbsp;&nbsp; 14A &nbsp;&nbsp;·&nbsp;&nbsp; 15 &nbsp;&nbsp;▸&nbsp;&nbsp; 15A &nbsp;&nbsp;·&nbsp;&nbsp; 16 &nbsp;&nbsp;▸&nbsp;&nbsp; 16A</span>
+                            <span>11 &nbsp;&nbsp;▸&nbsp;&nbsp; 11A &nbsp;&nbsp;·&nbsp;&nbsp; 12 &nbsp;&nbsp;▸&nbsp;&nbsp; 12A &nbsp;&nbsp;·&nbsp;&nbsp; 13 &nbsp;&nbsp;▸&nbsp;&nbsp; 13A &nbsp;&nbsp;·&nbsp;&nbsp; 14 &nbsp;&nbsp;▸&nbsp;&nbsp; 14A &nbsp;&nbsp;·&nbsp;&nbsp; 15 &nbsp;&nbsp;▸&nbsp;&nbsp; 15A &nbsp;&nbsp;·&nbsp;&nbsp; 16 &nbsp;&nbsp;▸&nbsp;&nbsp; 16A</span>
+                        </div>
+                    </div>
+
+                    <!-- Projector Reel Info Strip -->
+                    <div class="filmstrip-controls">
+                        <div class="flex items-center gap-2">
+                            <span class="film-live-dot" aria-hidden="true"></span>
+                            <span>35mm Filmstrip</span>
+                        </div>
+                        <span id="filmstrip-roll-label" class="opacity-75">Lightroom Roll</span>
+                    </div>
                 </div>
 
                 <!-- Friendly Lightroom Launch Card (shown for Lightroom-only albums without an iframe embed yet) -->
@@ -2296,11 +2334,21 @@
                     }
                 }
 
-                // Optional Adobe Lightroom Shared Album Embed
+                // Optional Adobe Lightroom Shared Album Embed (35mm Filmstrip)
                 if (lightroomEmbedContainer && lightroomEmbedFrame) {
                     if (album.lightroomEmbedUrl) {
                         lightroomEmbedFrame.src = album.lightroomEmbedUrl;
                         lightroomEmbedContainer.classList.remove('hidden');
+
+                        const rollName = `${album.location.toUpperCase()} · ${album.date.toUpperCase()}`;
+                        const topMarkup = `▸ 35MM TRAVEL ROLL  ·  ${rollName}  ·  FUJI 400  ▸  01A  ▸  02A  ▸  03A  ▸  04A  ▸  05A`;
+                        const topA = document.getElementById('filmstrip-top-text-a');
+                        const topB = document.getElementById('filmstrip-top-text-b');
+                        const rollLabel = document.getElementById('filmstrip-roll-label');
+
+                        if (topA) topA.textContent = topMarkup;
+                        if (topB) topB.textContent = topMarkup;
+                        if (rollLabel) rollLabel.textContent = rollName;
                     } else {
                         lightroomEmbedFrame.src = '';
                         lightroomEmbedContainer.classList.add('hidden');
