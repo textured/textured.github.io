@@ -284,35 +284,54 @@
                     <div class="max-w-xl">
                         <div class="editorial-eyebrow mb-2.5">
                             <span class="dot"></span>
-                            <span>01 / Contact Sheet &amp; Field Observations</span>
+                            <span>01 / Travelogue &amp; Field Observations</span>
                         </div>
                         <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
-                            Quiet moments, warm light, and <em class="text-[var(--accent-clay)]">curious corners</em>.
+                            Quiet moments, warm light, and <em class="text-[var(--accent-clay)]">places wandered</em>.
                         </h2>
                         <p class="mt-2.5 text-sm sm:text-base text-[var(--ink-secondary)]">
-                            A rotating contact sheet of frames gathered along the way — click any photograph to step
-                            into the darkroom viewer.
+                            A chronological travel journal of Polaroid albums — open any stop to explore the frames, or
+                            browse the full contact sheet.
                         </p>
                         <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                            <button id="shuffle-gallery-btn" type="button" class="pill-btn">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="ink-stroke"
-                                    stroke-width="1.9">
-                                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                                </svg>
-                                <span>Shuffle layout</span>
-                            </button>
+                            <!-- Timeline vs All Photos Switcher -->
+                            <div class="film-dial" role="group" aria-label="Photography view mode">
+                                <button type="button" class="film-dial-btn active" data-photo-view="timeline">Timeline</button>
+                                <button type="button" class="film-dial-btn" data-photo-view="all">All Photos</button>
+                            </div>
 
-                            <!-- Fujifilm-inspired Polaroid / Film Look Dial -->
-                            <div class="film-dial" role="group" aria-label="Contact sheet film look">
-                                <button type="button" class="film-dial-btn active" data-film="polaroid">Polaroid</button>
-                                <button type="button" class="film-dial-btn" data-film="warm">Warm Film</button>
-                                <button type="button" class="film-dial-btn" data-film="acros">Acros</button>
-                                <button type="button" class="film-dial-btn" data-film="frameless">Frameless</button>
+                            <a href="https://danielphan.myportfolio.com/" target="_blank" rel="noopener"
+                                class="pill-btn pill-btn-primary">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                    <circle cx="12" cy="13" r="4" />
+                                </svg>
+                                <span>Full Photo Portfolio ↗</span>
+                            </a>
+
+                            <!-- Photo grid controls (shown inside an Album or in All Photos view) -->
+                            <div id="photo-grid-controls" class="hidden flex flex-wrap items-center gap-2.5">
+                                <button id="shuffle-gallery-btn" type="button" class="pill-btn">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="ink-stroke"
+                                        stroke-width="1.9">
+                                        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                                    </svg>
+                                    <span>Shuffle</span>
+                                </button>
+
+                                <!-- Fujifilm-inspired Polaroid / Film Look Dial -->
+                                <div class="film-dial" role="group" aria-label="Contact sheet film look">
+                                    <button type="button" class="film-dial-btn active" data-film="polaroid">Polaroid</button>
+                                    <button type="button" class="film-dial-btn" data-film="warm">Warm Film</button>
+                                    <button type="button" class="film-dial-btn" data-film="acros">Acros</button>
+                                    <button type="button" class="film-dial-btn" data-film="frameless">Frameless</button>
+                                </div>
                             </div>
 
                             <span id="gallery-count-pill"
                                 class="font-mono-label text-xs px-3 py-1.5 rounded-full border border-[var(--border-subtle)] text-[var(--ink-secondary)] bg-[var(--bg-canvas)]">
-                                18 frames
+                                5 trips
                             </span>
                         </div>
                     </div>
@@ -382,8 +401,72 @@
                 </div>
             </div>
 
-            <!-- Masonry Photo Grid -->
-            <div id="photo-gallery">
+            <!-- 1. Travelogue Timeline View (Default) -->
+            <div id="travel-timeline" class="travel-timeline">
+                <!-- Album stops injected by JS -->
+            </div>
+
+            <!-- 2. Album Spread Header (Shown when an album is opened) -->
+            <div id="album-spread-bar" class="hidden">
+                <div class="album-spread-header">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <button id="back-to-timeline-btn" type="button" class="pill-btn">
+                            <span>← All Travel Albums</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button id="prev-album-btn" type="button" class="pill-btn text-xs">← Previous</button>
+                            <button id="next-album-btn" type="button" class="pill-btn text-xs">Next →</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="album-spread-location" class="album-stamp-pill"></span>
+                                <span id="album-spread-date"
+                                    class="font-mono-label text-xs text-[var(--ink-muted)] uppercase"></span>
+                            </div>
+                            <h3 id="album-spread-title"
+                                class="font-serif-editorial text-2xl sm:text-3xl font-normal leading-tight"></h3>
+                            <p id="album-spread-summary"
+                                class="text-sm sm:text-base text-[var(--ink-secondary)] mt-1.5 max-w-2xl"></p>
+                        </div>
+
+                        <a id="album-lightroom-link" href="#" target="_blank" rel="noopener"
+                            class="pill-btn pill-btn-primary hidden shrink-0 self-start md:self-end">
+                            <span>Full album in Lightroom ↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Optional Embedded Adobe Lightroom Shared Album -->
+                <div id="lightroom-embed-container" class="hidden lightroom-embed-shell">
+                    <iframe id="lightroom-embed-frame" class="lightroom-embed-frame" src=""
+                        title="Adobe Lightroom Shared Album" allowfullscreen loading="lazy"></iframe>
+                </div>
+
+                <!-- Friendly Lightroom Launch Card (shown for Lightroom-only albums without an iframe embed yet) -->
+                <div id="lightroom-external-card" class="hidden editorial-card p-8 sm:p-10 text-center">
+                    <div class="mx-auto mb-4 w-16 h-16 rounded-2xl border border-[var(--border-strong)] flex items-center justify-center"
+                        style="background-color: var(--swatch-terracotta);" aria-hidden="true">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" class="ink-stroke" stroke-width="1.8">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" fill="var(--bg-surface)"/>
+                            <circle cx="12" cy="13" r="4" fill="var(--accent-clay-soft)"/>
+                        </svg>
+                    </div>
+                    <h4 id="lightroom-card-title" class="font-serif-editorial text-2xl font-normal"></h4>
+                    <p class="text-sm sm:text-base text-[var(--ink-secondary)] mt-2 max-w-md mx-auto">
+                        This travel album is hosted live on Adobe Lightroom — open it to browse the full high-resolution gallery.
+                    </p>
+                    <a id="lightroom-card-cta" href="#" target="_blank" rel="noopener"
+                        class="pill-btn pill-btn-primary mt-5">
+                        <span>Open Album in Lightroom ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Masonry Photo Grid (Used for both opened Album photos & All Photos view) -->
+            <div id="photo-gallery" class="hidden">
                 <!-- Gallery items injected by JS -->
             </div>
         </section>
@@ -1149,35 +1232,93 @@
     </footer>
 
     <script>
-        // --- DATA STRUCTURE FOR EASY MAINTENANCE ---
-
-        // 1. Define the base path where your images will live.
+        // --- TRAVELOGUE ALBUMS DATA STRUCTURE (EASY TO EDIT!) ---
+        // 1. Base path for local photos in your repo.
         const imageBasePath = './assets/photos/';
 
-        // 2. To add a new photo, simply place the file in the above folder
-        //    and add its filename and caption to this map.
-        // photographyMap supports single images or groups:
-        // 'main.jpg': { images: ['main.jpg', 'variation1.jpg', ...], caption: 'Caption' }
-        const photographyMap = {
-            'dragon_fly.JPG': { images: ['dragon_fly.JPG', 'dragon_fly_wide.JPG'], caption: 'Dragon Fly' },
-            'DSC00386.JPG': { images: ['DSC00386.JPG'], caption: '' },
-            'DSC00605.JPG': { images: ['DSC00605.JPG'], caption: '' },
-            'DSC00777.JPG': { images: ['DSC00777.JPG'], caption: '' },
-            'DSC00940.JPG': { images: ['DSC00940.JPG'], caption: '' },
-            'DSC00997.JPG': { images: ['DSC00997.JPG'], caption: '' },
-            'DSC01109.JPG': { images: ['DSC01109.JPG'], caption: '' },
-            'DSC01192.JPG': { images: ['DSC01192.JPG'], caption: '' },
-            'DSC01249.JPG': { images: ['DSC01249.JPG'], caption: '' },
-            'DSC01348.JPG': { images: ['DSC01348.JPG'], caption: '' },
-            'DSC01493.JPG': { images: ['DSC01493.JPG'], caption: '' },
-            'DSC01999.JPG': { images: ['DSC01999.JPG'], caption: '' },
-            'DSC02018.JPG': { images: ['DSC02018.JPG'], caption: '' },
-            'DSC02025.JPG': { images: ['DSC02025.JPG'], caption: '' },
-            'DSC02330.JPG': { images: ['DSC02330.JPG'], caption: '' },
-            'DSC02437.JPG': { images: ['DSC02437.JPG', 'DSC02439.JPG'], caption: '' },
-            'DSC02456.JPG': { images: ['DSC02456.JPG'], caption: '' },
-            'DSCF0102.JPG': { images: ['DSCF0102.JPG'], caption: '' },
-        };
+        // 2. Add new travel albums at the top (reverse-chronological timeline).
+        //    Each album supports:
+        //      - Local Polaroid photos:  photos: [{ images: ['file.JPG'], caption: 'Optional caption' }]
+        //      - Lightroom share link:   lightroomUrl: 'https://adobe.ly/...'
+        //      - Lightroom live embed:   lightroomEmbedUrl: 'https://lightroom.adobe.com/embed/shares/<ID>/slideshow'
+        //        (In Lightroom Web: Share & Invite -> Embed -> copy the iframe src URL here to embed inline!)
+        const travelAlbums = [
+            {
+                id: 'new-york',
+                title: 'New York City',
+                location: 'New York, NY',
+                date: 'August 2026',
+                summary: 'Summer streets, skyline light, and city walks across New York.',
+                cover: '',
+                lightroomUrl: 'https://adobe.ly/4C21mjb',
+                lightroomEmbedUrl: 'https://lightroom.adobe.com/embed/shares/251d956d82b94d5b9ae2c8f672d29a00/slideshow?background_color=%232D2D2D&color=%23999999',
+                photos: [],
+            },
+            {
+                id: 'zurich',
+                title: 'Zurich & Lakeside Strolls',
+                location: 'Zurich, Switzerland',
+                date: 'Switzerland',
+                summary: 'Clocktowers along the Limmat, lakeside promenades, and unhurried swans on Lake Zurich.',
+                cover: 'DSC02330.JPG',
+                lightroomUrl: '',
+                lightroomEmbedUrl: '',
+                photos: [
+                    { images: ['DSC02330.JPG'], caption: 'St. Peter Clocktower' },
+                    { images: ['DSC02456.JPG'], caption: 'Lake Zurich Promenade' },
+                    { images: ['DSC02437.JPG', 'DSC02439.JPG'], caption: 'Swan on the Lake' },
+                ],
+            },
+            {
+                id: 'swiss-alps',
+                title: 'Grindelwald & Interlaken',
+                location: 'Bernese Oberland, Switzerland',
+                date: 'Switzerland',
+                summary: 'Low alpine clouds rolling through misty valleys and glacial turquoise waters along the Aare.',
+                cover: 'DSC02025.JPG',
+                lightroomUrl: '',
+                lightroomEmbedUrl: '',
+                photos: [
+                    { images: ['DSC02025.JPG'], caption: 'Turquoise Aare & Peaks' },
+                    { images: ['DSC02018.JPG'], caption: 'Timber Footbridge' },
+                    { images: ['DSC01999.JPG'], caption: 'Riverside in Interlaken' },
+                    { images: ['DSC01493.JPG'], caption: 'Grindelwald in the Mist' },
+                ],
+            },
+            {
+                id: 'lake-como',
+                title: 'Varenna & Lake Como',
+                location: 'Lake Como, Italy',
+                date: 'Italy',
+                summary: 'Pastel cliffside villages, misty mountain crossings, and ivy-draped stone footpaths.',
+                cover: 'DSC01192.JPG',
+                lightroomUrl: '',
+                lightroomEmbedUrl: '',
+                photos: [
+                    { images: ['DSC01192.JPG'], caption: 'Varenna Waterfront' },
+                    { images: ['DSC01109.JPG'], caption: 'Hotel Olivedo' },
+                    { images: ['DSC00997.JPG'], caption: 'Across Lake Como' },
+                    { images: ['DSC01249.JPG'], caption: 'Old Hillside Powerhouse' },
+                    { images: ['DSC01348.JPG'], caption: 'Ivy Stone Arch' },
+                ],
+            },
+            {
+                id: 'milan',
+                title: 'Golden Hour in Milan',
+                location: 'Milan, Italy',
+                date: 'Italy',
+                summary: 'Evening crowds along the Navigli canal, overhead tramlines, and views from the Duomo.',
+                cover: 'DSC00386.JPG',
+                lightroomUrl: '',
+                lightroomEmbedUrl: '',
+                photos: [
+                    { images: ['DSC00386.JPG'], caption: 'Navigli at Dusk' },
+                    { images: ['DSC00605.JPG'], caption: 'Piazza Cordusio' },
+                    { images: ['DSC00777.JPG'], caption: 'Above the Duomo' },
+                    { images: ['DSC00940.JPG'], caption: 'Arco della Pace' },
+                ],
+            },
+        ];
 
         document.addEventListener('DOMContentLoaded', () => {
             // --- TOAST HELPER ---
@@ -1219,7 +1360,11 @@
             navLinks.forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    activateSection(link.getAttribute('data-target'));
+                    const target = link.getAttribute('data-target');
+                    activateSection(target);
+                    if (target === 'photography' && typeof showTimelineView === 'function') {
+                        showTimelineView(false);
+                    }
                 });
             });
 
@@ -1228,19 +1373,31 @@
                 brandLink.addEventListener('click', (e) => {
                     e.preventDefault();
                     activateSection('photography');
+                    if (typeof showTimelineView === 'function') {
+                        showTimelineView(false);
+                    }
                 });
             }
 
             window.addEventListener('hashchange', () => {
                 const hash = window.location.hash.replace('#', '');
-                if (validTargets.has(hash)) {
+                if (hash.startsWith('album/')) {
+                    const albumId = hash.slice('album/'.length);
+                    activateSection('photography', false);
+                    if (typeof openAlbumById === 'function') openAlbumById(albumId, false);
+                } else if (validTargets.has(hash)) {
                     activateSection(hash, false);
+                    if (hash === 'photography' && typeof showTimelineView === 'function') {
+                        showTimelineView(false);
+                    }
                 }
             });
 
             // Initialize section from URL hash if present
             const initialHash = window.location.hash.replace('#', '');
-            if (validTargets.has(initialHash)) {
+            if (initialHash.startsWith('album/')) {
+                activateSection('photography', false);
+            } else if (validTargets.has(initialHash)) {
                 activateSection(initialHash, false);
             }
 
@@ -1324,7 +1481,25 @@
                 });
             }
 
-            // --- GALLERY & ENHANCED DARKROOM LIGHTBOX ---
+            // --- TRAVEL TIMELINE, ALBUMS & ENHANCED DARKROOM LIGHTBOX ---
+            const travelTimelineEl = document.getElementById('travel-timeline');
+            const albumSpreadBar = document.getElementById('album-spread-bar');
+            const albumSpreadLocation = document.getElementById('album-spread-location');
+            const albumSpreadDate = document.getElementById('album-spread-date');
+            const albumSpreadTitle = document.getElementById('album-spread-title');
+            const albumSpreadSummary = document.getElementById('album-spread-summary');
+            const albumLightroomLink = document.getElementById('album-lightroom-link');
+            const lightroomEmbedContainer = document.getElementById('lightroom-embed-container');
+            const lightroomEmbedFrame = document.getElementById('lightroom-embed-frame');
+            const lightroomExternalCard = document.getElementById('lightroom-external-card');
+            const lightroomCardTitle = document.getElementById('lightroom-card-title');
+            const lightroomCardCta = document.getElementById('lightroom-card-cta');
+            const backToTimelineBtn = document.getElementById('back-to-timeline-btn');
+            const prevAlbumBtn = document.getElementById('prev-album-btn');
+            const nextAlbumBtn = document.getElementById('next-album-btn');
+            const photoViewBtns = document.querySelectorAll('[data-photo-view]');
+            const photoGridControls = document.getElementById('photo-grid-controls');
+
             const galleryContainer = document.getElementById('photo-gallery');
             const galleryCountPill = document.getElementById('gallery-count-pill');
             const shuffleBtn = document.getElementById('shuffle-gallery-btn');
@@ -1337,18 +1512,43 @@
             const modalCaption = document.getElementById('modal-caption');
             const closeModalBtn = document.getElementById('close-modal');
 
-            // Entries in display order (newest first, matching original reverse())
-            const galleryEntries = Object.entries(photographyMap).reverse().map(([key, data], idx) => ({
-                key,
-                images: Array.isArray(data.images) ? data.images : [data.images],
-                caption: data.caption || '',
-                frameNumber: String(idx + 1).padStart(2, '0'),
-            }));
+            // Flatten all album photos for the "All Photos" view
+            const allPhotoEntries = [];
+            travelAlbums.forEach((album) => {
+                (album.photos || []).forEach((photo) => {
+                    const imgs = Array.isArray(photo.images) ? photo.images : [photo.images];
+                    allPhotoEntries.push({
+                        key: imgs[0],
+                        images: imgs,
+                        caption: photo.caption || album.location,
+                        albumTitle: album.title,
+                        frameNumber: String(allPhotoEntries.length + 1).padStart(2, '0'),
+                    });
+                });
+            });
 
-            if (galleryCountPill) {
-                const totalFrames = galleryEntries.reduce((sum, entry) => sum + entry.images.length, 0);
-                galleryCountPill.textContent = `${galleryEntries.length} stories · ${totalFrames} frames`;
+            // Currently active photo list (either an opened Album's photos or allPhotoEntries)
+            let galleryEntries = allPhotoEntries;
+            let activeAlbumId = null;
+
+            function updateCountPill() {
+                if (!galleryCountPill) return;
+                if (activeAlbumId) {
+                    const album = travelAlbums.find(a => a.id === activeAlbumId);
+                    const frameCount = (album && album.photos)
+                        ? album.photos.reduce((sum, p) => sum + (Array.isArray(p.images) ? p.images.length : 1), 0)
+                        : 0;
+                    if (frameCount > 0) {
+                        galleryCountPill.textContent = `${frameCount} ${frameCount === 1 ? 'frame' : 'frames'}`;
+                    } else if (album && (album.lightroomEmbedUrl || album.lightroomUrl)) {
+                        galleryCountPill.textContent = 'Lightroom album';
+                    }
+                } else {
+                    galleryCountPill.textContent = `${travelAlbums.length} travel albums`;
+                }
             }
+
+            updateCountPill();
 
             // --- SMART PROGRESSIVE IMAGE PIPELINE (NO CDN REQUIRED) ---
             let photoManifest = {};
@@ -1809,6 +2009,318 @@
                 });
             }
 
+            // --- TRAVEL TIMELINE & ALBUM SPREAD RENDERERS ---
+            function hydrateStackImg(imgEl, filename, priority = 'auto') {
+                const sources = getPhotoSources(filename);
+                imgEl.src = sources.lqip.startsWith('data:') ? sources.lqip : transparentPlaceholder;
+                if (!sources.lqip.startsWith('data:')) {
+                    const lq = new Image();
+                    lq.decoding = 'async';
+                    lq.onload = () => {
+                        if (!imgEl.classList.contains('loaded')) imgEl.src = sources.lqip;
+                    };
+                    lq.src = sources.lqip;
+                }
+                galleryQueue.enqueue(() => {
+                    return loadAndDecode(sources.grid, priority)
+                        .then((url) => {
+                            imgEl.src = url;
+                            imgEl.classList.add('loaded');
+                        })
+                        .catch(() => {
+                            if (sources.grid !== sources.original) {
+                                return loadAndDecode(sources.original, 'auto').then((url) => {
+                                    imgEl.src = url;
+                                    imgEl.classList.add('loaded');
+                                });
+                            }
+                        })
+                        .catch(() => {});
+                }, priority === 'high' ? 'high' : 'normal');
+            }
+
+            function renderTravelTimeline() {
+                if (!travelTimelineEl) return;
+                travelTimelineEl.innerHTML = '';
+
+                travelAlbums.forEach((album, idx) => {
+                    const stopEl = document.createElement('article');
+                    stopEl.className = 'travel-stop';
+
+                    const nodeEl = document.createElement('span');
+                    nodeEl.className = 'travel-stop-node';
+                    nodeEl.setAttribute('aria-hidden', 'true');
+                    stopEl.appendChild(nodeEl);
+
+                    const cardEl = document.createElement('div');
+                    cardEl.className = 'album-timeline-card';
+                    cardEl.tabIndex = 0;
+                    cardEl.setAttribute('role', 'button');
+                    cardEl.setAttribute('aria-label', `Open travel album: ${album.title} (${album.location})`);
+
+                    // Pick up to 3 preview photos for the fanning Polaroid stack
+                    const photoList = (album.photos || []).map(p => Array.isArray(p.images) ? p.images[0] : p.images);
+                    const coverFile = album.cover || photoList[0] || '';
+                    const stackFiles = [coverFile, ...photoList.filter(f => f !== coverFile)].filter(Boolean).slice(0, 3);
+                    const totalFrames = (album.photos || []).reduce((sum, p) => sum + (Array.isArray(p.images) ? p.images.length : 1), 0);
+
+                    // Left: 3-card fanning Polaroid stack
+                    const stackWrap = document.createElement('div');
+                    stackWrap.className = 'polaroid-stack';
+
+                    const layers = [
+                        { cls: 'back-2', file: stackFiles[2] || stackFiles[0] },
+                        { cls: 'back-1', file: stackFiles[1] || stackFiles[0] },
+                        { cls: 'front', file: stackFiles[0] },
+                    ];
+
+                    if (stackFiles.length === 0) {
+                        const backLayer = document.createElement('div');
+                        backLayer.className = 'polaroid-stack-layer back-1';
+                        backLayer.innerHTML = `<div class="w-full h-full rounded-sm" style="background-color: var(--swatch-sky);"></div>`;
+                        stackWrap.appendChild(backLayer);
+
+                        const fallbackCard = document.createElement('div');
+                        fallbackCard.className = 'polaroid-stack-layer front';
+                        fallbackCard.innerHTML = `
+                            <div class="w-full h-full rounded-sm flex flex-col items-center justify-center gap-2 px-3 text-center" style="background-color: var(--swatch-terracotta);">
+                                <!-- Hand-drawn city skyline & warm sun Polaroid illustration -->
+                                <svg width="96" height="68" viewBox="0 0 96 68" fill="none" aria-hidden="true">
+                                    <circle cx="72" cy="18" r="10" fill="var(--swatch-ochre)" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M8 58 H88" class="ink-stroke" stroke-width="1.8"/>
+                                    <rect x="14" y="34" width="14" height="24" rx="1.5" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
+                                    <rect x="31" y="22" width="16" height="36" rx="1.5" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M39 10 V22" class="ink-stroke" stroke-width="1.6"/>
+                                    <rect x="50" y="30" width="15" height="28" rx="1.5" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
+                                    <rect x="68" y="38" width="14" height="20" rx="1.5" fill="var(--bg-surface)" class="ink-stroke" stroke-width="1.6"/>
+                                    <path d="M18 40 h6 M18 46 h6 M36 28 h6 M36 34 h6 M36 40 h6 M55 36 h5 M55 42 h5" class="ink-stroke" stroke-width="1.3"/>
+                                </svg>
+                                <span class="font-mono-label text-[10px] uppercase tracking-wider text-[var(--ink-primary)]">Lightroom Gallery ↗</span>
+                            </div>
+                            <div class="polaroid-stack-chin"><span>${album.location.split(',')[0]}</span><span>${album.date}</span></div>
+                        `;
+                        stackWrap.appendChild(fallbackCard);
+                    } else {
+                        layers.forEach((layer) => {
+                            if (!layer.file) return;
+                            const layerDiv = document.createElement('div');
+                            layerDiv.className = `polaroid-stack-layer ${layer.cls}`;
+
+                            const img = document.createElement('img');
+                            img.alt = layer.cls === 'front' ? `${album.title} cover` : '';
+                            img.className = 'lqip';
+                            img.decoding = 'async';
+                            hydrateStackImg(img, layer.file, idx < 2 ? 'high' : 'auto');
+                            layerDiv.appendChild(img);
+
+                            if (layer.cls === 'front') {
+                                const chin = document.createElement('div');
+                                chin.className = 'polaroid-stack-chin';
+                                chin.innerHTML = `<span>${album.location.split(',')[0]}</span><span>${album.date}</span>`;
+                                layerDiv.appendChild(chin);
+                            }
+
+                            stackWrap.appendChild(layerDiv);
+                        });
+                    }
+
+                    // Right: Editorial travel entry copy
+                    const infoWrap = document.createElement('div');
+                    infoWrap.className = 'flex flex-col justify-between gap-3';
+
+                    const metaCount = totalFrames > 0
+                        ? `${totalFrames} ${totalFrames === 1 ? 'frame' : 'frames'}`
+                        : ((album.lightroomEmbedUrl || album.lightroomUrl) ? 'Adobe Lightroom Album' : 'Album');
+
+                    const lrBadge = (album.lightroomUrl || album.lightroomEmbedUrl)
+                        ? `<span class="font-mono-label text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--ink-secondary)]">Lightroom</span>`
+                        : '';
+
+                    const openLabel = (totalFrames === 0 && !album.lightroomEmbedUrl && album.lightroomUrl)
+                        ? 'View in Lightroom ↗'
+                        : 'Open album →';
+
+                    infoWrap.innerHTML = `
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="album-stamp-pill">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>${album.location}</span>
+                                </span>
+                                <span class="font-mono-label text-xs text-[var(--ink-muted)] uppercase">${album.date}</span>
+                                ${lrBadge}
+                            </div>
+                            <h3 class="font-serif-editorial text-2xl sm:text-[1.7rem] font-normal leading-snug">${album.title}</h3>
+                            <p class="text-sm sm:text-[0.95rem] text-[var(--ink-secondary)] mt-1.5 leading-relaxed">${album.summary || ''}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
+                            <span class="font-mono-label text-xs text-[var(--ink-muted)]">${metaCount}</span>
+                            <span class="font-mono-label text-xs text-[var(--accent-clay)] font-medium">${openLabel}</span>
+                        </div>
+                    `;
+
+                    cardEl.appendChild(stackWrap);
+                    cardEl.appendChild(infoWrap);
+
+                    const handleOpen = () => openAlbumById(album.id, true);
+                    cardEl.addEventListener('click', handleOpen);
+                    cardEl.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleOpen();
+                        }
+                    });
+
+                    stopEl.appendChild(cardEl);
+                    travelTimelineEl.appendChild(stopEl);
+                });
+            }
+
+            function syncPhotoViewButtons(mode) {
+                photoViewBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.photoView === mode);
+                });
+            }
+
+            function showTimelineView(updateHash = true) {
+                activeAlbumId = null;
+                syncPhotoViewButtons('timeline');
+                if (travelTimelineEl) travelTimelineEl.classList.remove('hidden');
+                if (albumSpreadBar) albumSpreadBar.classList.add('hidden');
+                if (galleryContainer) galleryContainer.classList.add('hidden');
+                if (photoGridControls) photoGridControls.classList.add('hidden');
+                if (lightroomEmbedFrame) lightroomEmbedFrame.src = '';
+                if (lightroomExternalCard) lightroomExternalCard.classList.add('hidden');
+                updateCountPill();
+
+                if (updateHash && window.location.hash !== '#photography') {
+                    history.replaceState(null, '', '#photography');
+                }
+            }
+
+            function showAllPhotosView(updateHash = true) {
+                activeAlbumId = null;
+                galleryEntries = allPhotoEntries;
+                syncPhotoViewButtons('all');
+                if (travelTimelineEl) travelTimelineEl.classList.add('hidden');
+                if (albumSpreadBar) albumSpreadBar.classList.add('hidden');
+                if (galleryContainer) galleryContainer.classList.remove('hidden');
+                if (photoGridControls) photoGridControls.classList.remove('hidden');
+                if (lightroomEmbedFrame) lightroomEmbedFrame.src = '';
+                if (lightroomExternalCard) lightroomExternalCard.classList.add('hidden');
+                buildGallery();
+                updateCountPill();
+
+                if (updateHash && window.location.hash !== '#photography') {
+                    history.replaceState(null, '', '#photography');
+                }
+            }
+
+            function openAlbumById(albumId, updateHash = true) {
+                const albumIdx = travelAlbums.findIndex(a => a.id === albumId);
+                if (albumIdx === -1) {
+                    showTimelineView(false);
+                    return;
+                }
+                const album = travelAlbums[albumIdx];
+                activeAlbumId = album.id;
+                syncPhotoViewButtons('timeline');
+
+                if (travelTimelineEl) travelTimelineEl.classList.add('hidden');
+                if (albumSpreadBar) albumSpreadBar.classList.remove('hidden');
+
+                if (albumSpreadLocation) albumSpreadLocation.textContent = album.location;
+                if (albumSpreadDate) albumSpreadDate.textContent = album.date;
+                if (albumSpreadTitle) albumSpreadTitle.textContent = album.title;
+                if (albumSpreadSummary) albumSpreadSummary.textContent = album.summary || '';
+
+                if (albumLightroomLink) {
+                    if (album.lightroomUrl) {
+                        albumLightroomLink.href = album.lightroomUrl;
+                        albumLightroomLink.classList.remove('hidden');
+                    } else {
+                        albumLightroomLink.classList.add('hidden');
+                    }
+                }
+
+                // Optional Adobe Lightroom Shared Album Embed
+                if (lightroomEmbedContainer && lightroomEmbedFrame) {
+                    if (album.lightroomEmbedUrl) {
+                        lightroomEmbedFrame.src = album.lightroomEmbedUrl;
+                        lightroomEmbedContainer.classList.remove('hidden');
+                    } else {
+                        lightroomEmbedFrame.src = '';
+                        lightroomEmbedContainer.classList.add('hidden');
+                    }
+                }
+
+                // Local Polaroid photos for this album
+                const albumPhotos = (album.photos || []).map((photo, i) => {
+                    const imgs = Array.isArray(photo.images) ? photo.images : [photo.images];
+                    return {
+                        key: imgs[0],
+                        images: imgs,
+                        caption: photo.caption || '',
+                        albumTitle: album.title,
+                        frameNumber: String(i + 1).padStart(2, '0'),
+                    };
+                });
+
+                galleryEntries = albumPhotos;
+                if (albumPhotos.length > 0) {
+                    if (galleryContainer) galleryContainer.classList.remove('hidden');
+                    if (photoGridControls) photoGridControls.classList.remove('hidden');
+                    if (lightroomExternalCard) lightroomExternalCard.classList.add('hidden');
+                    buildGallery();
+                } else {
+                    if (galleryContainer) galleryContainer.classList.add('hidden');
+                    if (photoGridControls) photoGridControls.classList.add('hidden');
+                    if (lightroomExternalCard && !album.lightroomEmbedUrl && album.lightroomUrl) {
+                        if (lightroomCardTitle) lightroomCardTitle.textContent = `${album.title} · ${album.date}`;
+                        if (lightroomCardCta) lightroomCardCta.href = album.lightroomUrl;
+                        lightroomExternalCard.classList.remove('hidden');
+                    } else if (lightroomExternalCard) {
+                        lightroomExternalCard.classList.add('hidden');
+                    }
+                }
+
+                // Wire Prev / Next stop buttons
+                const prevAlbum = travelAlbums[(albumIdx - 1 + travelAlbums.length) % travelAlbums.length];
+                const nextAlbum = travelAlbums[(albumIdx + 1) % travelAlbums.length];
+                if (prevAlbumBtn) {
+                    prevAlbumBtn.textContent = `← ${prevAlbum.location.split(',')[0]}`;
+                    prevAlbumBtn.onclick = () => openAlbumById(prevAlbum.id, true);
+                }
+                if (nextAlbumBtn) {
+                    nextAlbumBtn.textContent = `${nextAlbum.location.split(',')[0]} →`;
+                    nextAlbumBtn.onclick = () => openAlbumById(nextAlbum.id, true);
+                }
+
+                updateCountPill();
+
+                if (updateHash) {
+                    history.replaceState(null, '', `#album/${album.id}`);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            photoViewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.dataset.photoView === 'all') {
+                        showAllPhotosView(true);
+                    } else {
+                        showTimelineView(true);
+                    }
+                });
+            });
+
+            if (backToTimelineBtn) {
+                backToTimelineBtn.addEventListener('click', () => showTimelineView(true));
+            }
+
             // Try loading optional local manifest.json (generated by generate_lqip.py) with a fast timeout
             async function initGallery() {
                 try {
@@ -1822,7 +2334,13 @@
                 } catch {
                     // Manifest not generated yet or opened via file:// — fall back cleanly to lqip/ + originals
                 }
-                buildGallery();
+                renderTravelTimeline();
+
+                if (initialHash.startsWith('album/')) {
+                    openAlbumById(initialHash.slice('album/'.length), false);
+                } else {
+                    showTimelineView(false);
+                }
             }
 
             initGallery();
@@ -2173,14 +2691,39 @@
                 cmdkShortcutLabel.textContent = isMac ? '⌘K' : 'Ctrl K';
             }
 
+            const albumCommands = travelAlbums.map((album) => ({
+                group: 'Travel Albums',
+                title: album.title,
+                hint: album.location,
+                keywords: `album travel trip photos ${album.location} ${album.date} ${album.summary}`,
+                run: () => {
+                    activateSection('photography', false);
+                    openAlbumById(album.id, true);
+                },
+            }));
+
             const commands = [
                 {
                     group: 'Navigate',
-                    title: 'Photography Contact Sheet',
-                    hint: '01 / Photos',
-                    keywords: 'gallery pictures camera frames',
-                    run: () => activateSection('photography'),
+                    title: 'Travelogue Timeline (Albums)',
+                    hint: '01 / Timeline',
+                    keywords: 'gallery pictures camera albums travel timeline',
+                    run: () => {
+                        activateSection('photography');
+                        showTimelineView(true);
+                    },
                 },
+                {
+                    group: 'Navigate',
+                    title: 'All Photos Contact Sheet',
+                    hint: '01 / All Frames',
+                    keywords: 'all photos polaroid grid masonry',
+                    run: () => {
+                        activateSection('photography');
+                        showAllPhotosView(true);
+                    },
+                },
+                ...albumCommands,
                 {
                     group: 'Navigate',
                     title: 'Dev & Work Experience',
@@ -2201,6 +2744,13 @@
                     hint: '04 / Contact',
                     keywords: 'email linkedin message hire',
                     run: () => activateSection('contact'),
+                },
+                {
+                    group: 'Recruiter Quick Actions',
+                    title: 'Open Dedicated Photo Portfolio',
+                    hint: 'myportfolio.com ↗',
+                    keywords: 'adobe photography portfolio gallery website external',
+                    run: () => window.open('https://danielphan.myportfolio.com/', '_blank', 'noopener'),
                 },
                 {
                     group: 'Recruiter Quick Actions',
@@ -2251,6 +2801,7 @@
                     keywords: 'random rearrange masonry grid',
                     run: () => {
                         activateSection('photography');
+                        if (!activeAlbumId) showAllPhotosView(false);
                         shuffleGalleryLayout();
                         showToast('Rearranged the contact sheet ✦');
                     },
@@ -2262,6 +2813,7 @@
                     keywords: 'polaroid instant border print frame default',
                     run: () => {
                         activateSection('photography');
+                        if (!activeAlbumId) showAllPhotosView(false);
                         setFilmMode('polaroid', true);
                     },
                 },
@@ -2272,6 +2824,7 @@
                     keywords: 'black white bw grayscale film',
                     run: () => {
                         activateSection('photography');
+                        if (!activeAlbumId) showAllPhotosView(false);
                         setFilmMode('acros', true);
                     },
                 },
@@ -2282,6 +2835,7 @@
                     keywords: 'kodak classic chrome sepia nostalgic',
                     run: () => {
                         activateSection('photography');
+                        if (!activeAlbumId) showAllPhotosView(false);
                         setFilmMode('warm', true);
                     },
                 },
@@ -2292,6 +2846,7 @@
                     keywords: 'clean full bleed no border minimal',
                     run: () => {
                         activateSection('photography');
+                        if (!activeAlbumId) showAllPhotosView(false);
                         setFilmMode('frameless', true);
                     },
                 },
